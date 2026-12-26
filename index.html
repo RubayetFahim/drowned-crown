@@ -857,7 +857,7 @@ function titleInfo(){$('#deckb').innerHTML=`Decks`;$('#fnow').innerHTML=`${svg(F
 const _show=show;show=s=>{_show(s);if(s=='title')titleInfo()};titleInfo();icons();fxLoop();
 $('#tp').style.backgroundImage=`url("${artUrl('ninth',1920)}"),url("${IMG.title}")`;
 setInterval(()=>{if(SCREEN=='title'&&!document.hidden&&!calm)burst(Math.random()*innerWidth,innerHeight*(.55+Math.random()*.5),3,{c:['#ffd58a','#ff9d4a','#fff0c4'],v:.5,up:-.9,s:2,dl:.006,w:300})},260);
-$('#credb').onclick=()=>over(`<h2>Art credits</h2><p>Card art: public-domain paintings and prints, from Wikimedia Commons, cropped. Small symbols: game-icons.net authors, CC BY 3.0, recoloured. Fonts: Grenze Gotisch and Alegreya Sans, SIL Open Font License.</p><p style="font-size:14px;color:var(--dim)">${CREDITS.concat(Object.keys(ARTF).filter(k=>IMG[k]).map(k=>decodeURI(ARTF[k].split('|')[0].split('/')[2]).replace(/%2C/g,',').replace(/\.\w+$/,'').replace(/_/g,' '))).map(esc).join('<br>')}</p><button class="b f" data-close>Close</button>`);
+$('#credb').onclick=()=>over(`<h2>Art credits</h2><p>Card art: public-domain paintings and prints, from Wikimedia Commons, cropped. Small symbols: game-icons.net authors, CC BY 3.0, recoloured. Fonts: Grenze Gotisch, Alegreya, Alegreya SC, Alegreya Sans and Cinzel, SIL Open Font License. Music and sound: original, made for this game.</p><p style="font-size:14px;color:var(--dim)">${CREDITS.concat(Object.keys(ARTF).filter(k=>IMG[k]).map(k=>decodeURI(ARTF[k].split('|')[0].split('/')[2]).replace(/%2C/g,',').replace(/\.\w+$/,'').replace(/_/g,' '))).map(esc).join('<br>')}</p><button class="b f" data-close>Close</button>`);
 if(/^#[A-Z0-9]{5}$/i.test(location.hash)){$('#code').value=location.hash.slice(1).toUpperCase()}
 
 applySet();icons();score();
