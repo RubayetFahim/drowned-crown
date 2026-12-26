@@ -26,5 +26,5 @@ try:
   B.goto('about:blank');A.fill('#chi','sent while you were away');A.press('#chi','Enter');A.wait_for_timeout(600);A.fill('#chi','second');A.press('#chi','Enter');B.goto(U);B.wait_for_timeout(500);B.click('#res');B.wait_for_timeout(6500);print('after return: badge',B.inner_text('#talk .cbd'));B.click('#talk');print(L(B))
   A.reload();A.wait_for_timeout(500);A.click('#res');A.wait_for_timeout(5000);A.click('#talk');print('host after reload',len(L(A)))
   A.click('#chx');print('same game',A.evaluate("G.n")==B.evaluate("G.n"));print('errors',err[:5])
-  C=pg(1200,700);C.click('#prac');C.click('#mk');C.wait_for_timeout(3000);C.click('#talk');print('practice:',L(C),C.is_disabled('#chi'))
+  C=pg(1200,700);C.click('#prac');C.click('#pgo');C.click('#mk');C.wait_for_timeout(3000);C.click('#talk');print('practice:',L(C),C.is_disabled('#chi'))
 finally:b.kill()

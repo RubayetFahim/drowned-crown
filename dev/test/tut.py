@@ -8,8 +8,8 @@ with sync_playwright() as p:
   while stuck<90:
    q.wait_for_timeout(120)
    if not q.evaluate("!!TUT"):break
-   if q.evaluate("(document.querySelector('#coach').classList.contains('off')||busy)&&!step().free"):stuck+=1;continue
-   if q.evaluate("!!step().free"):
+   if q.evaluate("(document.querySelector('#coach').classList.contains('off')||busy)&&!step()?.free"):stuck+=1;continue
+   if q.evaluate("!!(step()?.free)"):
     if q.evaluate("legalNow()"):q.evaluate("doAct(botMove(G,0))")
     stuck+=1;continue
    t=q.inner_text('#coach p');key=q.evaluate("TUT.i+'|'+!!sel+document.querySelector('#ov').className")

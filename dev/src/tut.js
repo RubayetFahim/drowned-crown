@@ -55,7 +55,7 @@ const STEPS=[
 ];
 STEPS.find(s=>s.h=='Purge').t=()=>sel?'Place it <b>facing</b> their Artillery.':`<b>Siege Legion</b> has <b>Purge</b>: if the enemy row facing it totals 10 or more, it destroys the strongest unit there. Their Artillery totals <b>${rowSum(G,1,2)}</b>. Play it.`;
 const NTALK=STEPS.filter(s=>s.h).length;
-function tutorial(){if(NET)closeNet();const d={f:'rome',l:0,c:[...TH,...TD]},e={f:'britain',l:0,c:[...BH,...BD]};begin(1,[d,e],[myName()=='Player'?'You':myName(),'The Rival'],0,'tut');TUT={i:0};
+function tutorial(){if(NET)closeNet();const d={f:'rome',l:0,noScout:1,c:[...TH,...TD]},e={f:'britain',l:0,c:[...BH,...BD]};begin(1,[d,e],[myName()=='Player'?'You':myName(),'The Rival'],0,'tut');TUT={i:0};
  const fix=(p,h,k)=>{const a=[...p.hand,...p.deck],t=c=>a.splice(a.findIndex(x=>x.c==c),1)[0];p.hand=h.map(t);p.deck=k.map(t)};fix(G.p[0],TH,TD);fix(G.p[1],BH,BD);TUT.deck=[TD,BD];G.tide=[1,0,2];G.turn=0;G.p[1].ready=true;render();mulligan();$('#coach').classList.add('on');clearInterval(tutorial.iv);tutorial.iv=setInterval(coachMove,120);tutShow()}
 function tutEnd(){if(!TUT)return;TUT=null;clearInterval(tutorial.iv);$('#coach').classList.remove('on');$('#spot').classList.remove('on')}
 const step=()=>TUT&&STEPS[TUT.i],myStep=s=>s&&(s.play||s.lead||s.pass||s.free);

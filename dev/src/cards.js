@@ -205,7 +205,7 @@ Morning Fog|fog|3|fog|A storm on the Infantry. Units there on both sides are hal
 Heavy Rain|squall|3|heavy-rain|A storm on the Cavalry. Units there on both sides are halved.|monsoon
 Deep Snow|hail|3|ice-spear|A storm on the Artillery. Units there on both sides are halved.|snow
 The Great Storm|monsoon|1|tornado|Storms on the Infantry and the Cavalry together.|squall
-Clear Skies|clear|3|sunrise|Ends every storm.|sunset
+Clear Skies|clear|3|sunrise|Ends every storm. If there is none, draw 1 card.|sunset
 Sharpened Blades|drum|3|crossed-swords|+3 to every unit in one of your rows this round.|forge
 Wildfire|wildfire|2|wildfires|Destroys the strongest unit on the board. Ties all burn, yours too.|burning
 Tactical Retreat|double|3|back-forth|Take one of your units on the board back into your hand.|mirage
@@ -222,7 +222,7 @@ const LEADERS={
  russia:[['Alexander I','alex1','gloom','Storms cover all three rows.'],['Peter the Great','peter','guns','Your Artillery get +3.'],['Catherine the Great','cath','reform','Draw 1 card. Your units in the favoured row get +2.']],
  japan:[['Oda Nobunaga','nobun','volley','Deal 2 damage to every enemy in a row you choose.','erow'],['Toyotomi Hideyoshi','hidey','lure','The weakest enemy unit joins your side.'],['Tokugawa Ieyasu','ieyas','patience','Every unit you have on the board gets +1.']]
 };
-const TOKENS={sapling:['Royal Elephant',4,'mughal','akb42'],sprout:['Mansabdar',3,'mughal','mughcav0'],redcoat:['Redcoat',3,'britain','quatre'],shade:['Fresh Cohort',6,'rome','triumph6'],
+const TOKENS={...Object.fromEntries(Object.keys(FACTIONS).filter(f=>f!='any').map(f=>['scout_'+f,['Scouts',2,f,{rome:'chariot0',mongol:'kubhunt1',mughal:'cheetah3',france:'hussar0',ottoman:'akinci',britain:'charge',russia:'kargo',japan:'mountsam'}[f]]])),sapling:['Royal Elephant',4,'mughal','akb42'],sprout:['Mansabdar',3,'mughal','mughcav0'],redcoat:['Redcoat',3,'britain','quatre'],shade:['Fresh Cohort',6,'rome','triumph6'],
  vet_rome:['Veterans',5,'rome','teuto0'],vet_mongol:['Veterans',5,'mongol','invas0'],vet_mughal:['Veterans',5,'mughal','panipat0'],vet_france:['Veterans',5,'france','guard6'],vet_ottoman:['Veterans',5,'ottoman','o7'],vet_britain:['Veterans',5,'britain','rolls'],vet_russia:['Veterans',5,'russia','sevas'],vet_japan:['Veterans',5,'japan','osaka']};
 const ROWN=['Infantry','Cavalry','Artillery'];
 const CARDS={},POOL=[];
@@ -234,7 +234,12 @@ for(const k in TOKENS){const[n,p,f,i]=TOKENS[k];CARDS[k]={id:k,n,f,p,i:FACTIONS[
 function deckProblem(d){if(!d||!FACTIONS[d.f]||d.f=='any'||!LEADERS[d.f][d.l]||!Array.isArray(d.c)||d.c.length>60)return'Not a valid deck';
  const n={};let u=0,s=0;for(const id of d.c){const c=Object.hasOwn(CARDS,id)&&CARDS[id];if(!c||c.token||(c.f!='any'&&c.f!=d.f))return'That card belongs to another civilization';n[id]=(n[id]||0)+1;if(n[id]>c.c)return'Too many copies of '+c.n;c.unit?u++:s++}
  if(u<22)return`Add ${22-u} more unit${u==21?'':'s'} (22 needed)`;if(s>10)return`Remove ${s-10} special${s==11?'':'s'} (10 allowed)`;return''}
+// a different army every time: the same generals, but a random mix of troops and orders
+function varDeck(f,R=Math.random){const sh=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},U=POOL.map(i=>CARDS[i]).filter(c=>c.unit&&c.f==f),c=[];for(const x of U)if(x.champ)c.push(x.id);for(const x of sh(U.filter(x=>!x.champ))){if(c.length>=24)break;for(let i=0;i<x.c&&c.length<25;i++)c.push(x.id)}
+ const sp=sh(POOL.filter(i=>!CARDS[i].unit).flatMap(i=>Array(CARDS[i].c).fill(i)));return{f,l:R()*3|0,c:[...c,...sp.slice(0,6)]}}
+const FIELDS={plain:['Open plain','Cavalry units get +1.','horse-head'],walls:['Fortress walls','Artillery units get +1.','cannon'],camp:['Camp at dawn','Infantry units get +1.','spears'],mud:['Deep mud','Cavalry units get -1.','heavy-rain'],winter:['Winter march','Every round starts with snow on the Artillery.','ice-spear'],mist:['Morning mist','Every round starts with fog on the Infantry.','fog'],supply:['Supply lines','Both sides draw 1 more card between rounds.','card-draw'],tides:['Restless tide','The tide moves to the next row after every 4 cards.','wave-crest']};
+const BOONS={inf:['Drill Masters','Your Infantry get +1.','spears'],cav:['Fine Horses','Your Cavalry get +1.','horse-head'],art:['Master Gunners','Your Artillery get +1.','cannon'],card:['Full Wagons','Start every match with 1 more card.','stack'],draw:['Fresh Recruits','Draw 1 more card between rounds.','card-draw'],lead:['Trusted Leader','Use your leader twice in a match.','crown'],proof:['Winter Coats','Storms never weaken your units.','ice-spear'],van:['Bold Vanguard','Your first unit each round gets +2.','wave-strike'],heal:['Field Surgeons','Your strongest fallen unit returns to your hand each new round.','healing'],swap:['Good Scouts','Swap up to 4 cards in your opening hand.','back-forth']};
 function autoDeck(f){const w=c=>c.p+(c.champ?3:0)+({envoy:6,mend:5,kin:4,call:4,strike:3,purge:3,rally:2,swell:2,legacy:3,wake:2,ward:1,roam:1}[c.a]||0)+(c.f==f?1.5:0);
  const u=POOL.map(i=>CARDS[i]).filter(c=>c.unit&&(c.f==f||c.f=='any')).sort((a,b)=>w(b)-w(a));const c=[];for(const x of u){if(c.length>=24)break;for(let i=0;i<x.c;i++)c.push(x.id)}
  return{f,l:0,c:[...c,'sharpened-blades','lightning-strike','clear-skies','tactical-retreat','wildfire','morning-fog']}}
-if(typeof module!='undefined')module.exports={FACTIONS,ABIL,LEADERS,TOKENS,ROWN,CARDS,POOL,deckProblem,autoDeck,SPECIAL};
+if(typeof module!='undefined')module.exports={varDeck,FIELDS,BOONS,FACTIONS,ABIL,LEADERS,TOKENS,ROWN,CARDS,POOL,deckProblem,autoDeck,SPECIAL};

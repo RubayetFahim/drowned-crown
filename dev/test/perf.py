@@ -6,7 +6,7 @@ with sync_playwright() as p:
   q=b.new_page(viewport={'width':w,'height':h});c=q.context.new_cdp_session(q);c.send('Emulation.setCPUThrottlingRate',{'rate':t});q.on('pageerror',lambda e:print('ERR',str(e)[:200]))
   q.goto('file:///home/claude/game/dist/Drowned Crown.html');q.wait_for_timeout(800)
   print(n,'load ms',q.evaluate("Math.round(performance.getEntriesByType('navigation')[0].loadEventEnd)"))
-  q.click('#prac');q.click('#mk');q.wait_for_timeout(5500 if t>1 else 4200)
+  q.click('#prac');q.click('#pgo');q.click('#mk');q.wait_for_timeout(5500 if t>1 else 4200)
   # fill the board
   for i in range(8):
    for _ in range(80):

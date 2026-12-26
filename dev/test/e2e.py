@@ -32,7 +32,7 @@ try:
   A.wait_for_timeout(1500);sa,sb=[q.evaluate("JSON.stringify([G.hist,G.winner,G.n,G.rng])") for q in(A,B)];print(n,sa,sb,'SAME' if sa==sb else 'DESYNC',int(time.time()-t0),'s');A.screenshot(path='s_end.png')
   A.click('#ag');B.click('#ag');A.wait_for_selector('#mk',timeout=8000);B.wait_for_selector('#mk',timeout=8000);print('rematch ok')
   # real clicks vs bot
-  C=pg(1366,700);C.click('#prac');C.wait_for_selector('#mk');C.click('#mk');k=0;t0=time.time()
+  C=pg(1366,700);C.click('#prac');C.click('#pgo');C.wait_for_selector('#mk');C.click('#mk');k=0;t0=time.time()
   while time.time()-t0<120 and C.evaluate("G.phase")!='over':
    if C.evaluate("!!legalNow()"):
     hs=C.query_selector_all('#hand .card')
