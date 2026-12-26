@@ -22,10 +22,14 @@ const ABIL={
 };
 const RAW={
 lantern:`
-Ysra, Sworn Regent|0|11*||1|joan2|She kissed the blade and kept the oath.
-Dorrin Halfmast|1|10*||1|captain|Lost the ship. Kept the coat.
-The Wickmother|2|8*|rally|1|wick|Every flame in the city is her child.
-Lady of the Slow Boat|1|7*|mend|1|calla|She drifts to wherever the wounded are.
+Julius Caesar|0|11*||1|h_caesar|Roman general who crossed the Rubicon and ended a republic.
+Napoleon Bonaparte|2|9*||1|h_napoleon|Artillery officer who became Emperor of the French.
+Joan of Arc|0|8*|rally|1|h_joan|A farmer's daughter who broke the siege of Orleans at seventeen.
+Elizabeth I|2|7*|envoy|1|h_elizabeth|Queen of England for 44 years. Her fleet faced the Armada.
+Ysra, Sworn Regent|0|8||1|joan2|She kissed the blade and kept the oath.
+Dorrin Halfmast|1|7||1|captain|Lost the ship. Kept the coat.
+The Wickmother|2|6|rally|1|wick|Every flame in the city is her child.
+Lady of the Slow Boat|1|5|mend|1|calla|She drifts to wherever the wounded are.
 Quay Musketeer|0|3|kin|3|halberd|Stand close. Closer.
 Guild Rower|1|4|kin|3|rower|One oar, one song, no hurry.
 Carpet Courier|012|3|roam|2|carpet|Late only once. The wind was sorry.
@@ -41,14 +45,18 @@ City Archer|2|5||2|archer|Reads the wind, then ruins your day.
 Lantern Fleet|1|2|call|3|venice|From far away it looks like sunrise.
 Knight of the Quay|0|6|ward|1|knight|Distracted, but still in armour.
 Festival Crowd|1|6|rally|1|fest|Loud on purpose.
-Night Forge|2|8||1|forge|Tomorrow's swords, still orange.
+Night Forge|2|7||1|forge|Tomorrow's swords, still orange.
 Harbour Lookout|2|4|swell|1|harbour|The longer she watches, the more she knows.
-Old Comrades|0|7|legacy|1|cossack|They wrote the enemy a very rude letter.`,
+Old Comrades|0|6|legacy|1|cossack|They wrote the enemy a very rude letter.`,
 tide:`
-The Undertow Queen|1|11*||1|mermaid|She has never once raised her voice.
-Old Grandfather Claw|0|10*||1|claw|Older than the coast he walks on.
-Watcher in the Pond|1|8*|strike|1|pond|Two eyes. No ripples.
-Glass Oracle|2|7*|envoy|1|sipho|Predicts everything. Warns nobody.
+Horatio Nelson|1|11*||1|h_nelson|The admiral who won Trafalgar and did not live to see its evening.
+Cleopatra|2|10*||1|h_cleo|Last ruler of Ptolemaic Egypt, and mistress of its fleet.
+Blackbeard|1|8*|strike|1|h_teach|Edward Teach, terror of the Atlantic coast for two short years.
+Leif Erikson|012|8*|roam|1|h_leif|Norse sailor who reached North America about the year 1000.
+The Undertow Queen|1|8||1|mermaid|She has never once raised her voice.
+Old Grandfather Claw|0|8||1|claw|Older than the coast he walks on.
+Watcher in the Pond|1|6|strike|1|pond|Two eyes. No ripples.
+Glass Oracle|2|5|envoy|1|sipho|Predicts everything. Warns nobody.
 Drowned Warriors|0|5|kin|3|seabed|Still holding formation.
 Painted Shoal|1|2|call|3|shoal|One fish is lunch. This is not one fish.
 Frog Scouts|012|4|roam|2|frogs|Land, water, your tent.
@@ -63,15 +71,19 @@ Ninth Swell|2|3|swell|2|wave9|Count the first eight. Then hold on.
 Swan Wife|1|7||2|swan|Lovely, until she is not.
 Reef Breaker|0|6|purge|1|whale|Harbours are only suggestions.
 Kraken|1|6|legacy|1|kraken|What sinks stays useful.
-Boarding Party|2|7||2|galleon|Small boat. Big plans.
+Boarding Party|2|8||2|galleon|Small boat. Big plans.
 Horses of the Surf|0|5||2|surf|You hear hooves, then foam.
 Breaking Wave|012|5|roam|1|great|Wherever you stood, it was coming.
 Old Man of the Weir|1|3|mend|1|weir|Croaks. Someone always answers.`,
 root:`
-The Old Ones|2|11*||1|trolls|They remember when the hills were soft.
-The Antler King|0|10*||1|stag|Crowned every spring, whether he likes it or not.
-Rukh, Marsh Tiger|0|9*|purge|1|tiger|The reeds go quiet out of respect.
-Heron Who Waits|1|7*|strike|1|heron|It has all day. You do not.
+Genghis Khan|0|11*||1|h_genghis|United the Mongol tribes and built an empire on horseback.
+Tipu Sultan|2|10*||1|h_tipu|The Tiger of Mysore, who met armies with war rockets.
+Boudica|0|8*|rally|1|h_boudica|Queen of the Iceni, who led Britain's revolt against Rome.
+Hannibal Barca|0|8*|purge|1|h_hannibal|Took war elephants over the Alps to reach Rome's door.
+The Old Ones|2|8||1|trolls|They remember when the hills were soft.
+The Antler King|0|8||1|stag|Crowned every spring, whether he likes it or not.
+Rukh, Marsh Tiger|0|7|purge|1|tiger|The reeds go quiet out of respect.
+Heron Who Waits|1|5|strike|1|heron|It has all day. You do not.
 Hill Trolls|0|4|kin|3|hill|They only came to look. Mostly.
 River Otters|1|4|kin|2|otter|They share everything except the fish.
 Macaque Thief|012|3|envoy|2|macaque|Flowers for you. Your keys for him.
@@ -91,10 +103,14 @@ Old Lion|1|5|wake|1|lion|Not asleep.
 Jungle Ambush|2|6|purge|1|jungle|The leaves had stripes.
 Bear Family|0|6||1|bears|The small ones are the problem.`,
 choir:`
-Angel of the Graves|2|11*||1|angel|Green light in her hand. She came for one.
-The Stone Widow|0|9*|strike|1|medusa|Look away. You will not.
-Bells of the Lost Abbey|2|8*|mend|1|abbey|They ring. The wrong people get up.
-Ferry to the Isle|1|10*||1|isle|One way. Exact change.
+Ivan the Terrible|2|11*||1|h_ivan|First Tsar of Russia, feared most by those nearest to him.
+Attila the Hun|0|10*||1|h_attila|Rome paid him in gold to stay away. He came anyway.
+Vlad the Impaler|0|9*|strike|1|h_vlad|Prince of Wallachia whose name later fed the vampire legends.
+Grigori Rasputin|2|7*|mend|1|h_rasputin|Siberian mystic at the last Tsar's court. Famously hard to kill.
+Angel of the Graves|2|8||1|angel|Green light in her hand. She came for one.
+The Stone Widow|0|7|strike|1|medusa|Look away. You will not.
+Bells of the Lost Abbey|2|6|mend|1|abbey|They ring. The wrong people get up.
+Ferry to the Isle|1|8||1|isle|One way. Exact change.
 Skull Choir|0|4|kin|3|skulls|Harmony comes easily to the dead.
 Bone Rattler|0|3|call|3|rattle|Shake one, wake all.
 Pale Procession|1|4|kin|2|wangel|Nobody asks what happened to her.
@@ -115,10 +131,14 @@ Growing Nightmare|2|3|swell|2|mare|It sits a little heavier each night.
 Plague Rider|0|6||1|plague|The street was full this morning.
 The Beaked Doctor|1|4|mend|1|beak|The cure is worse, but quicker.`,
 any:`
-The Wolf Rider|012|8*|roam|1|wolfr|Stole a horse, lost a horse, gained a wolf.
-Tobin in the Fog|1|9*||1|boat|Rows home by memory.
-The Storm Rider|0|7*|purge|1|valk|Arrives slightly before the thunder.
-Three Old Riders|0|10*||1|three|Retired twice. Bored both times.
+Alexander the Great|0|10*||1|h_alex|Ruled from Greece to the Indus before he was thirty-three.
+Saladin|0|9*||1|h_saladin|Sultan who retook Jerusalem and was praised by his own enemies.
+Rani Lakshmibai|012|8*|roam|1|h_laksh|Queen of Jhansi, who rode into battle in 1858.
+Mehmed the Conqueror|2|7*|purge|1|h_mehmed|Took Constantinople at twenty-one with giant cannon.
+The Wolf Rider|012|6|roam|1|wolfr|Stole a horse, lost a horse, gained a wolf.
+Tobin in the Fog|1|7||1|boat|Rows home by memory.
+The Storm Rider|0|5|purge|1|valk|Arrives slightly before the thunder.
+Three Old Riders|0|8||1|three|Retired twice. Bored both times.
 Rice Farmer|0|3|kin|3|sower|Ask them who feeds the army.
 River Trader|1|4|envoy|1|trader|Buys from both sides, sells to both sides.
 Street Conjurer|012|4|roam|1|conj|Nobody watches the other hand.
