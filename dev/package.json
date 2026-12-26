@@ -1,0 +1,23 @@
+{
+  "name": "game",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^6.0.0",
+    "@fontsource/almendra": "^6.0.0",
+    "@fontsource/grenze-gotisch": "^6.0.0",
+    "@iconify-json/game-icons": "^1.2.4",
+    "aedes": "^2.2.1",
+    "aedes-server-factory": "^0.2.1",
+    "esbuild": "^0.28.2",
+    "mqtt": "^5.18.1",
+    "ws": "^8.23.4"
+  }
+}
