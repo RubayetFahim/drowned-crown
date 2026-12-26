@@ -195,3 +195,4 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 .say{white-space:normal;max-width:min(300px,70vw);overflow-wrap:anywhere;animation-duration:4.5s}
 @media(max-width:900px),(max-height:520px){#chat{right:0;left:0;width:auto;bottom:var(--kb,0px);height:min(56vh,calc(100vh - var(--kb,0px) - 60px));border-radius:12px 12px 0 0}#coach p{font-size:calc(16.5px*var(--tz))}#coach h3{font-size:calc(22px*var(--tz));margin-top:10px}#coach{padding-bottom:8px}}
 #hand .card.tc{z-index:6;transform:translateY(-8px)}
+.stest{display:grid;gap:8px}.stest h3{font-size:calc(24px*var(--tz));color:var(--gold)}.stest .bar{gap:7px}.stest button{border:0;border-radius:16px;background:#4a372c;padding:6px 14px;min-height:36px}.stest button:hover{background:#6a4a38}
