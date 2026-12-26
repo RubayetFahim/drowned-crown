@@ -111,12 +111,23 @@ input{background:#0c090be6;border:0;box-shadow:inset 0 0 0 1.5px #f6e8c966;borde
  #decks.on{grid-template:auto minmax(0,1fr) 38vh/minmax(0,1fr)}.dh{grid-column:1;padding:8px}.dh h2{display:none}.fs .b{padding:.3em .6em}.dl{padding:8px}.lds button{aspect-ratio:2/1}#pool .grd{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.pn h2{font-size:34px}#ov .grd{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}#ov{padding:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;transition:none!important}.bn,.rev,.say{animation-duration:1.4s!important}}
 
-.full .pic{height:74%;border-radius:7px 7px 0 0}.bn.sm{width:auto;justify-self:center;padding:10px 70px;background:linear-gradient(90deg,transparent,#0f0c10e6 25%,#0f0c10e6 75%,transparent)}.bn.sm h2{font-size:34px;color:var(--gold)}
+.bn.sm{width:auto;justify-self:center;padding:10px 70px;background:linear-gradient(90deg,transparent,#0f0c10e6 25%,#0f0c10e6 75%,transparent)}.bn.sm h2{font-size:34px;color:var(--gold)}
 
 .champ .pic{animation:none}.card.champ:before{background:linear-gradient(115deg,#0000 42%,#fff3c455 49%,#ffd77a40 52%,#0000 59%) 130% 0/280% 100% no-repeat,linear-gradient(180deg,#0000 52%,#0c080ad9 88%),radial-gradient(circle at 50% 42%,#0000 52%,#0c080a99 100%);animation:foil 5.5s ease-in-out infinite}@keyframes foil{0%,45%{background-position:130% 0,0 0,0 0}85%,100%{background-position:-40% 0,0 0,0 0}}
-.full .pic{height:76%}
-.full .pic{top:4%;height:74%;object-position:50% var(--py,0%)}
 .full .rw:has(span:nth-child(3)){top:32cqw;right:12cqw;gap:1.6cqw}.full .rw:has(span:nth-child(3)) span{width:11.5cqw;height:11.5cqw;font-size:7.5cqw}
+
+/* fixed picture window: same size and place on every card, centred on the painting's subject */
+.pic{object-position:50% calc(clamp(0,(var(--fy,.45) - var(--f,.86)/2)/(1 - var(--f,.86)),1)*100%)}
+.card .pic{left:4.5%;top:3.4%;width:91%;height:79%;--f:.87;border-radius:0}
+.card .bt{height:27cqw;padding:0 7cqw 4cqw;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.card .nm{width:100%;font-size:10.4cqw;line-height:.95;text-wrap:balance}
+.row .card .pic{height:93.2%;object-position:50% 50%}.row .card .bt{display:none}
+.card.full .pic{height:48.5%;--f:.54}
+.card.full .bt{height:51%;padding:3cqw 5cqw 8cqw;justify-content:flex-start}
+.card.full .nm{font-size:min(11.5cqw,calc(168cqw/var(--nl)));white-space:nowrap;line-height:1.1}
+.card.full .tx{margin-top:1.2cqw;flex:1;display:flex;flex-direction:column;justify-content:center;display:block;width:100%}
+.grd .card.full .pic{height:55%;--f:.61}.grd .card.full .bt{height:44.5%;padding:2.4cqw 5cqw 7.5cqw}.grd .card.full.plain .tx i,#ov .grd .card.full.plain .tx i{display:block;margin-top:.8cqw}
+.card.full .bt{justify-content:flex-start}.card.full .nm{height:14cqw;display:grid;place-items:center;flex:none}.card.full .tx{flex:none;margin-top:0}
 </style></head><body>
 <div id="title" class="scr on"><div id="tp"></div><div class="tb"><h1>The Drowned Crown</h1><p id="fnow"></p><input id="name" maxlength="16" placeholder="Your name" aria-label="Your name" autocomplete="off"><button class="b f" id="res" style="display:none">Resume your match</button><button class="b f" id="host">Create a room</button><div class="r2"><input id="code" maxlength="5" placeholder="Friend's room code" aria-label="Room code" autocomplete="off"><button class="b" id="join">Join</button></div><div class="r3"><button class="b g" id="prac">Practice</button><button class="b g" id="deckb">Decks</button><button class="b g" id="howb">Rules</button></div></div><div class="cred"><button id="credb">Art credits</button></div></div>
 <div id="decks" class="scr"><div class="dh"><h2>Decks</h2><div class="fs" id="fs"></div><button class="b f" id="done">Done</button></div><div id="pool"></div><div class="dl"><div class="lds" id="lds"></div><div id="ldt"></div><div id="dst"></div><div id="dl"></div><div class="r2" style="grid-template-columns:1fr 1fr"><button class="b g" id="auto">Auto-fill</button><button class="b g" id="clr">Clear</button></div></div></div>
@@ -139,7 +150,7 @@ const ABIL={
  mend:['Mend','Return a fallen unit of yours to the board.','healing'],
  rally:['Rally','+1 to every other unit in the row.','knight-banner'],
  strike:['Strike','Deals 4 damage to the strongest enemy in the facing row.','thrown-spear'],
- purge:['Purge','If the facing row totals 10 or more, destroys its strongest unit.','fire-zone'],
+ purge:['Purge','If the facing row totals 10+, destroys its strongest unit.','fire-zone'],
  roam:['Roamer','Can be played in any row.','back-forth'],
  swell:['Swell','+1 at the start of each of your turns.','big-wave'],
  legacy:['Legacy','When the round ends, leaves a 5-power Relic for the next one.','grave-flowers'],
@@ -258,7 +269,7 @@ Plague Rider|0|6||1|plague|The street was full this morning.
 The Beaked Doctor|1|4|mend|1|beak|The cure is worse, but quicker.`,
 any:`
 Alexander the Great|0|10*||1|h_alex|Ruled from Greece to the Indus before he was thirty-three.
-Saladin|0|9*||1|h_saladin|Sultan who retook Jerusalem and was praised by his own enemies.
+Saladin|0|9*||1|h_saladin|Sultan who retook Jerusalem. Even his enemies praised him.
 Rani Lakshmibai|012|8*|roam|1|h_laksh|Queen of Jhansi, who rode into battle in 1858.
 Mehmed the Conqueror|2|7*|purge|1|h_mehmed|Took Constantinople at twenty-one with giant cannon.
 The Wolf Rider|012|6|roam|1|wolfr|Stole a horse, lost a horse, gained a wolf.
@@ -540,15 +551,16 @@ function show(s){SCREEN=s;for(const e of document.querySelectorAll('.scr'))e.cla
 function over(h,cls=''){$('#ov').innerHTML=`<div class="pn ${cls}">${h}</div>`;$('#ov').classList.add('on')}function unover(){$('#ov').classList.remove('on')}
 // every painting is packed inside this file, so cards look the same offline, in previews and on phones
 const IMG={};for(const k in PICS){const s=atob(PICS[k]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);try{IMG[k]=URL.createObjectURL(new Blob([a],{type:'image/webp'}))}catch(e){IMG[k]='data:image/webp;base64,'+PICS[k]}}
-function pic(k){return`<img class="pic" alt="" draggable="false" src="${IMG[k]}" style="--py:${PY[k]||0}%">`}
-const PY={h_caesar:25,h_joan:75,h_cleo:15,h_teach:40,h_leif:55,h_boudica:10,h_vlad:45,h_attila:25,h_rasputin:35,h_saladin:75,h_alex:5,h_mehmed:55,h_hannibal:0,h_genghis:5,medusa:60,oak:40,calla:55,swan:0,rower:45,hill:60,otter:60,serpent:60,kraken:70,fox:80,pool:55,deer:35,buffalo:50,bears:60,fallen:40,wangel:30,trader:70,cook:30,riders:60,light:60,abbey:55,isle:60,conj:45,weir:0,mirage:30,sunset:60,tarn:90,forge:70,venice:80,cossack:50,macaque:15,boar:50,eagle:40,trolls:60,wave9:60,great:20,snow:60,fires:90,harbour:40,claw:70,gate:40,wolves:60,crows:20,pyre:30,medea:20,mare:50,lion:30,birch:30,ruin:20,lamp:60};
+function pic(k){return`<img class="pic" alt="" draggable="false" src="${IMG[k]}" style="--fy:${(FY[k]||45)/100}">`}
+// height of the subject in each painting, in percent: every card window centres on it
+const FY={joan2:35,captain:30,wick:38,calla:50,halberd:26,rower:50,carpet:32,toll:38,scribe:48,alch:45,fires:68,drum:36,watch:60,gate:45,guard:36,archer:34,venice:60,knight:38,fest:48,forge:60,harbour:45,cossack:48,mermaid:40,claw:50,nokk:42,sipho:35,seabed:55,shoal:40,frogs:35,whitehorse:42,circe:33,shark:35,octo:38,turtles:50,serpent:45,shell:42,wave9:50,swan:35,whale:40,kraken:60,galleon:40,surf:30,great:38,weir:28,trolls:62,stag:40,tiger:30,heron:42,hill:60,otter:72,macaque:33,boar:38,vine:45,fox:62,eagle:42,pool:50,snake:58,troll:48,pan:35,buffalo:46,oak:45,birch:40,deer:45,lion:40,jungle:68,bears:58,angel:38,medusa:50,abbey:58,isle:62,skulls:55,rattle:40,bigskel:42,wangel:43,moon:48,jester:40,fiddler:33,garden:32,bats:58,pyre:42,crows:45,grim:35,wolves:50,witch:28,fallen:50,robed:34,flea:32,mare:50,plague:33,beak:24,wolfr:52,boat:38,valk:36,sower:33,trader:65,conj:42,cook:36,light:60,walker:62,riders:50,blade:34,giant:30,bridge:60,ele:50,charge:52,three:28,fog:48,squall:45,snow:62,monsoon:60,sunset:60,march:50,burning:50,mirage:35,hunt:42,tea:60,ninth:50,sentry:36,plume:40,lamp:60,triumph:55,seathing:33,siren:40,tarn:68,stag2:40,beguile:33,scythe:60,medea:38,pipe:48,oldtree:30,pines:35,pond:33,ruin:38,h_caesar:40,h_napoleon:35,h_joan:50,h_elizabeth:28,h_cleo:26,h_nelson:36,h_teach:45,h_leif:42,h_genghis:38,h_tipu:28,h_boudica:28,h_hannibal:28,h_attila:38,h_vlad:42,h_ivan:33,h_rasputin:40,h_alex:32,h_saladin:52,h_laksh:32,h_mehmed:40};
 // engraved frames, one per faction in silver and gold
 (function frames(){let css='';for(const f in FACTIONS)for(const g of[0,1]){const c=FACTIONS[f].col,[a,b,d,l]=g?['#7a4d12','#e9b64a','#4a2a08','#fff0b8']:['#565c66','#b9c0c9','#23262c','#f4f7fa'];
  const corner=`<path d="M0 0H150C128 10 112 22 106 42C92 32 74 38 72 56C56 52 46 66 54 80C36 84 38 104 48 112C24 118 10 134 0 158Z" fill="url(#m)" stroke="${d}" stroke-width="5"/><path d="M22 22H104C88 30 80 38 76 48C60 46 50 56 50 70C38 76 32 90 34 100L22 116Z" fill="none" stroke="${l}" stroke-width="3" opacity=".8"/><circle cx="40" cy="40" r="13" fill="${c}" stroke="${d}" stroke-width="5"/><circle cx="36" cy="36" r="4" fill="#fff" opacity=".8"/>`;
  const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700" preserveAspectRatio="none"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".3" stop-color="${b}"/><stop offset=".55" stop-color="${a}"/><stop offset=".8" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#m)" d="M0 0H500V700H0ZM28 28V672H472V28Z"/><path d="M8 8H492V692H8Z" fill="none" stroke="${d}" stroke-width="3" opacity=".7"/><path d="M28 28H472V672H28Z" fill="none" stroke="${d}" stroke-width="7"/><path d="M36 36H464V664H36Z" fill="none" stroke="${b}" stroke-width="2.5"/>${Array.from({length:14},(_,i)=>`<path d="M14 ${175+i*27}l6 7l-6 7l-6 -7ZM486 ${175+i*27}l6 7l-6 7l-6 -7Z" fill="${d}" opacity=".65"/>`).join('')}<g>${corner}</g><g transform="matrix(-1 0 0 1 500 0)">${corner}</g><g transform="matrix(1 0 0 -1 0 700)">${corner}</g><g transform="matrix(-1 0 0 -1 500 700)">${corner}</g><path d="M190 700C206 690 214 676 226 672L250 652L274 672C286 676 294 690 310 700Z" fill="url(#m)" stroke="${d}" stroke-width="5"/><path d="M250 662L266 680L250 697L234 680Z" fill="${c}" stroke="${d}" stroke-width="4"/><path d="M250 667L258 679L250 681Z" fill="#fff" opacity=".6"/></svg>`;
  css+=`.card.f-${f}${g?'.champ':':not(.champ)'}:after{background-image:url("data:image/svg+xml,${encodeURIComponent(s)}")}`}const e=document.createElement('style');e.textContent=css;document.head.append(e)})();
 function cardHTML(id,o={}){const c=CARDS[id],a=c.a&&ABIL[c.a];const p=o.p??c.p,cls=o.p!=null&&!c.champ?(o.p>c.p?'up':o.p<c.p?'dn':''):'';
- return`<div class="card f-${c.f} ${c.champ?'champ':''} ${o.full?'full':''} ${o.cls||''}" ${o.u?`data-u="${o.u}"`:''} data-c="${id}" ${o.tab?'tabindex="0" role="button"':''} aria-label="${c.n}${c.unit?', power '+p:''}" style="--fc:${FACTIONS[c.f].col}">${pic(c.k2)}<span class="pw ${cls}">${c.unit?p:svg(c.i)}</span>${a?`<span class="ab">${svg(a[2])}</span>`:''}${c.unit&&!c.token?`<span class="rw">${c.r.map(r=>`<span>${svg(RI[r])}</span>`).join('')}</span>`:''}<div class="bt"><div class="nm">${c.n}</div>${o.full?`<div class="tx">${c.champ?'<b>Champion.</b> Immune. ':''}${a?`<b>${a[0]}.</b> ${a[1]}`:c.unit?'':c.t}${c.unit?`<i>${c.t}</i>`:''}</div>`:''}</div>${o.w?'<span class="wd"></span>':''}</div>`}
+ return`<div class="card f-${c.f} ${c.champ?'champ':''} ${c.unit&&!c.a?'plain':''} ${o.full?'full':''} ${o.cls||''}" ${o.u?`data-u="${o.u}"`:''} data-c="${id}" ${o.tab?'tabindex="0" role="button"':''} aria-label="${c.n}${c.unit?', power '+p:''}" style="--fc:${FACTIONS[c.f].col}">${pic(c.k2)}<span class="pw ${cls}">${c.unit?p:svg(c.i)}</span>${a?`<span class="ab">${svg(a[2])}</span>`:''}${c.unit&&!c.token?`<span class="rw">${c.r.map(r=>`<span>${svg(RI[r])}</span>`).join('')}</span>`:''}<div class="bt"><div class="nm" style="--nl:${c.n.length}">${c.n}</div>${o.full?`<div class="tx">${c.champ?'<b>Champion.</b> Immune. ':''}${a?`<b>${a[0]}.</b> ${a[1]}`:c.unit?'':c.t}${c.unit?`<i>${c.t}</i>`:''}</div>`:''}</div>${o.w?'<span class="wd"></span>':''}</div>`}
 /* ---------- match drawing ---------- */
 function plate(i){const p=G.p[i],L=LEADERS[p.f][p.l],mine=i==me,F=FACTIONS[p.f];const rdy=mine&&!p.lu&&G.turn==me&&!busy&&legal(G,me).some(a=>a.t=='lead');
  return`<button class="lp ${p.lu?'used':rdy?'rdy':''}" data-lead="${i}" style="--fc:${F.col}" aria-label="Leader ${L[0]}">${pic(L[1])}</button><div class="n">${esc(p.name)}</div><div class="fa">${F.name}</div><div class="st"><span title="Cards in hand">${svg('card-draw')} ${p.hand.length}</span><span title="Deck">${svg('stack')} ${p.deck.length}</span><button data-grave="${i}" title="Fallen cards" style="background:none;border:0;padding:0">${svg('tombstone')} ${p.grave.length}</button></div><div class="tt"><span class="sc">${total(G,i)}</span>${p.pass?'<span class="ps">Passed</span>':''}<span class="sh">${[0,1].map(k=>svg('crown',p.wins>k?'w':'')).join('')}</span></div>${mine?'':`<div class="hb">${'<div class="back"></div>'.repeat(Math.min(12,p.hand.length))}</div>`}`}
@@ -569,7 +581,7 @@ function fit(){const f=$('#field').getBoundingClientRect(),small=innerWidth<=900
 function sizeHand(){const small=innerWidth<=900||innerHeight<=520;document.documentElement.style.setProperty('--hh',(small?Math.min(118,innerHeight*.19):Math.max(110,Math.min(178,innerHeight*.19)))+'px')}
 addEventListener('resize',()=>{sizeHand();if(SCREEN=='match')render()});sizeHand();
 let pvKey;function preview(id,lead){const h=lead?leadCard(...lead):id?cardHTML(id,{full:1}):'';$('#pv').innerHTML=h||(G&&G.last&&G.last.c?cardHTML(G.last.c,{full:1}):'');$('#mob').innerHTML=innerWidth<=900||innerHeight<=520?h:''}
-const leadCard=(f,l)=>{const L=LEADERS[f][l];return`<div class="card full champ f-${f}" style="--fc:${FACTIONS[f].col}">${pic(L[1])}<div class="bt"><div class="nm">${L[0]}</div><div class="tx"><b>Leader, once per match.</b> ${L[3]}<i>${FACTIONS[f].passive}</i></div></div></div>`};
+const leadCard=(f,l)=>{const L=LEADERS[f][l];return`<div class="card full champ f-${f}" style="--fc:${FACTIONS[f].col}">${pic(L[1])}<div class="bt"><div class="nm" style="--nl:${L[0].length}">${L[0]}</div><div class="tx"><b>Leader, once per match.</b> ${L[3]}<i>${FACTIONS[f].passive}</i></div></div></div>`};
 /* ---------- animation of one action ---------- */
 const box=u=>{const e=document.querySelector(`#match [data-u="${u}"]`);return e&&e.getBoundingClientRect()};
 const mid=b=>[b.x+b.width/2,b.y+b.height/2];

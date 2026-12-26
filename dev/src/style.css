@@ -107,9 +107,20 @@ input{background:#0c090be6;border:0;box-shadow:inset 0 0 0 1.5px #f6e8c966;borde
  #decks.on{grid-template:auto minmax(0,1fr) 38vh/minmax(0,1fr)}.dh{grid-column:1;padding:8px}.dh h2{display:none}.fs .b{padding:.3em .6em}.dl{padding:8px}.lds button{aspect-ratio:2/1}#pool .grd{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.pn h2{font-size:34px}#ov .grd{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}#ov{padding:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;transition:none!important}.bn,.rev,.say{animation-duration:1.4s!important}}
 
-.full .pic{height:74%;border-radius:7px 7px 0 0}.bn.sm{width:auto;justify-self:center;padding:10px 70px;background:linear-gradient(90deg,transparent,#0f0c10e6 25%,#0f0c10e6 75%,transparent)}.bn.sm h2{font-size:34px;color:var(--gold)}
+.bn.sm{width:auto;justify-self:center;padding:10px 70px;background:linear-gradient(90deg,transparent,#0f0c10e6 25%,#0f0c10e6 75%,transparent)}.bn.sm h2{font-size:34px;color:var(--gold)}
 
 .champ .pic{animation:none}.card.champ:before{background:linear-gradient(115deg,#0000 42%,#fff3c455 49%,#ffd77a40 52%,#0000 59%) 130% 0/280% 100% no-repeat,linear-gradient(180deg,#0000 52%,#0c080ad9 88%),radial-gradient(circle at 50% 42%,#0000 52%,#0c080a99 100%);animation:foil 5.5s ease-in-out infinite}@keyframes foil{0%,45%{background-position:130% 0,0 0,0 0}85%,100%{background-position:-40% 0,0 0,0 0}}
-.full .pic{height:76%}
-.full .pic{top:4%;height:74%;object-position:50% var(--py,0%)}
 .full .rw:has(span:nth-child(3)){top:32cqw;right:12cqw;gap:1.6cqw}.full .rw:has(span:nth-child(3)) span{width:11.5cqw;height:11.5cqw;font-size:7.5cqw}
+
+/* fixed picture window: same size and place on every card, centred on the painting's subject */
+.pic{object-position:50% calc(clamp(0,(var(--fy,.45) - var(--f,.86)/2)/(1 - var(--f,.86)),1)*100%)}
+.card .pic{left:4.5%;top:3.4%;width:91%;height:79%;--f:.87;border-radius:0}
+.card .bt{height:27cqw;padding:0 7cqw 4cqw;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.card .nm{width:100%;font-size:10.4cqw;line-height:.95;text-wrap:balance}
+.row .card .pic{height:93.2%;object-position:50% 50%}.row .card .bt{display:none}
+.card.full .pic{height:48.5%;--f:.54}
+.card.full .bt{height:51%;padding:3cqw 5cqw 8cqw;justify-content:flex-start}
+.card.full .nm{font-size:min(11.5cqw,calc(168cqw/var(--nl)));white-space:nowrap;line-height:1.1}
+.card.full .tx{margin-top:1.2cqw;flex:1;display:flex;flex-direction:column;justify-content:center;display:block;width:100%}
+.grd .card.full .pic{height:55%;--f:.61}.grd .card.full .bt{height:44.5%;padding:2.4cqw 5cqw 7.5cqw}.grd .card.full.plain .tx i,#ov .grd .card.full.plain .tx i{display:block;margin-top:.8cqw}
+.card.full .bt{justify-content:flex-start}.card.full .nm{height:14cqw;display:grid;place-items:center;flex:none}.card.full .tx{flex:none;margin-top:0}

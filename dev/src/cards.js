@@ -13,7 +13,7 @@ const ABIL={
  mend:['Mend','Return a fallen unit of yours to the board.','healing'],
  rally:['Rally','+1 to every other unit in the row.','knight-banner'],
  strike:['Strike','Deals 4 damage to the strongest enemy in the facing row.','thrown-spear'],
- purge:['Purge','If the facing row totals 10 or more, destroys its strongest unit.','fire-zone'],
+ purge:['Purge','If the facing row totals 10+, destroys its strongest unit.','fire-zone'],
  roam:['Roamer','Can be played in any row.','back-forth'],
  swell:['Swell','+1 at the start of each of your turns.','big-wave'],
  legacy:['Legacy','When the round ends, leaves a 5-power Relic for the next one.','grave-flowers'],
@@ -132,7 +132,7 @@ Plague Rider|0|6||1|plague|The street was full this morning.
 The Beaked Doctor|1|4|mend|1|beak|The cure is worse, but quicker.`,
 any:`
 Alexander the Great|0|10*||1|h_alex|Ruled from Greece to the Indus before he was thirty-three.
-Saladin|0|9*||1|h_saladin|Sultan who retook Jerusalem and was praised by his own enemies.
+Saladin|0|9*||1|h_saladin|Sultan who retook Jerusalem. Even his enemies praised him.
 Rani Lakshmibai|012|8*|roam|1|h_laksh|Queen of Jhansi, who rode into battle in 1858.
 Mehmed the Conqueror|2|7*|purge|1|h_mehmed|Took Constantinople at twenty-one with giant cannon.
 The Wolf Rider|012|6|roam|1|wolfr|Stole a horse, lost a horse, gained a wolf.
