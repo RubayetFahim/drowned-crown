@@ -1,10 +1,10 @@
-// THE DROWNED CROWN - original card set. name|rows|power|ability|copies|icon|flavour   (rows: 0 Bank, 1 Boats, 2 Heights; * = champion)
+// THE DROWNED CROWN - original card set. name|rows|power|ability|copies|icon|flavour   (rows: 0 Infantry, 1 Cavalry, 2 Artillery; * = champion)
 const FACTIONS={
- lantern:{name:'Lantern Court',col:'#e8622c',sky:['#35172f','#b23a26','#f2a04a'],icon:'lantern-flame',passive:'Lamplight: the first unit you play each round gets +2.',blurb:'River-city guilds who fight in close ranks and never let a light go out.'},
- tide:{name:'Tidebrood',col:'#23a79c',sky:['#07283a','#15747c','#8fd8c0'],icon:'giant-squid',passive:'High Water: the tide gives your units +2 instead of +1.',blurb:'Shell, tooth and undertow. They follow the tide and drag boats down.'},
- root:{name:'Rootkin',col:'#8aa336',sky:['#16241a','#4f6a26','#d8c65a'],icon:'plant-roots',passive:'Regrowth: from round 2, a 4-power Sapling rises in the tide row.',blurb:'Beasts and old spirits of the mangrove. Slow to anger, hard to clear.'},
- choir:{name:'Ashen Choir',col:'#c84a6c',sky:['#1f1426','#6b3355','#dfb9ae'],icon:'candle-skull',passive:'Unquiet: your first unit destroyed each round leaves a 6-power Shade.',blurb:'The unburied dead, singing. Every loss makes the song louder.'},
- any:{name:'Free Folk',col:'#d5a03a',sky:['#1c2745','#50608a','#f0c878'],icon:'wood-canoe',passive:'',blurb:'Fits in any deck.'}
+ rome:{name:'Rome',col:'#c0392b',icon:'laurel-crown',passive:'Fresh Cohorts: your first unit destroyed each round is replaced by a 6-power Cohort.',blurb:'Discipline over glory. Rome loses battles, never its nerve.'},
+ mongol:{name:'Mongol Empire',col:'#2f9e94',icon:'horse-head',passive:'Speed of the Steppe: the tide of battle gives your units +2 instead of +1.',blurb:'The largest land empire in history, won from the saddle.'},
+ mughal:{name:'Mughal Empire',col:'#7f9a2e',icon:'elephant',passive:'Royal Elephants: from round 2, a 4-power Elephant joins the favoured row.',blurb:'Gunpowder, elephants and gardens, from Kabul to Bengal.'},
+ france:{name:'France',col:'#3f6fc4',icon:'fleur-de-lys',passive:'Elan: the first unit you play each round gets +2.',blurb:'Kings, a Cardinal and an Emperor, with marshals to match.'},
+ any:{name:'Legends and Common Folk',col:'#d5a03a',icon:'crown',passive:'',blurb:'Fits in any army.'}
 };
 const ABIL={
  kin:['Kinship','+3 for each other copy of this card in the row.','family-tree'],
@@ -16,161 +16,146 @@ const ABIL={
  purge:['Purge','If the facing row totals 10+, destroys its strongest unit.','fire-zone'],
  roam:['Roamer','Can be played in any row.','back-forth'],
  swell:['Swell','+1 at the start of each of your turns.','big-wave'],
- legacy:['Legacy','When the round ends, leaves a 5-power Relic for the next one.','grave-flowers'],
+ legacy:['Legacy','When the round ends, leaves 5-power Veterans for the next one.','grave-flowers'],
  ward:['Ward','Ignores storms and the first damage or destruction.','shield-reflect'],
- wake:['Wake','+4 if played into the tide row.','wave-strike']
+ wake:['Wake','+4 if played into the favoured row.','wave-strike']
 };
 const RAW={
-lantern:`
-Julius Caesar|0|11*||1|h_caesar|Roman general who crossed the Rubicon and ended a republic.
-Napoleon Bonaparte|2|9*||1|h_napoleon|Artillery officer who became Emperor of the French.
-Joan of Arc|0|8*|rally|1|h_joan|A farmer's daughter who broke the siege of Orleans at seventeen.
-Elizabeth I|2|7*|envoy|1|h_elizabeth|Queen of England for 44 years. Her fleet faced the Armada.
-Ysra, Sworn Regent|0|8||1|joan2|She kissed the blade and kept the oath.
-Dorrin Halfmast|1|7||1|captain|Lost the ship. Kept the coat.
-The Wickmother|2|6|rally|1|wick|Every flame in the city is her child.
-Lady of the Slow Boat|1|5|mend|1|calla|She drifts to wherever the wounded are.
-Quay Musketeer|0|3|kin|3|halberd|Stand close. Closer.
-Guild Rower|1|4|kin|3|rower|One oar, one song, no hurry.
-Carpet Courier|012|3|roam|2|carpet|Late only once. The wind was sorry.
-Toll Captain|0|5|envoy|1|toll|Takes your coin, counts your men.
-Silk Envoy|1|4|envoy|1|scribe|Writes your secrets in a lovely hand.
-Canal Alchemist|2|5|mend|1|alch|Smells terrible. Works fine.
-Fire Ships|1|6|purge|1|fires|Lit at dusk, aimed at pride.
-Drummer Boy|0|3|rally|2|drum|The line holds while he plays.
-Night Watch|0|5|call|2|watch|One whistle brings the whole street.
-Gate Garrison|2|6|strike|2|gate|The gate has never once been polite.
-Palace Guard|0|7||1|guard|Nobody passes twice.
-City Archer|2|5||2|archer|Reads the wind, then ruins your day.
-Lantern Fleet|1|2|call|3|venice|From far away it looks like sunrise.
-Knight of the Quay|0|6|ward|1|knight|Distracted, but still in armour.
-Festival Crowd|1|6|rally|1|fest|Loud on purpose.
-Night Forge|2|7||1|forge|Tomorrow's swords, still orange.
-Harbour Lookout|2|4|swell|1|harbour|The longer she watches, the more she knows.
-Old Comrades|0|6|legacy|1|cossack|They wrote the enemy a very rude letter.`,
-tide:`
-Horatio Nelson|1|11*||1|h_nelson|The admiral who won Trafalgar and did not live to see its evening.
-Cleopatra|2|10*||1|h_cleo|Last ruler of Ptolemaic Egypt, and mistress of its fleet.
-Blackbeard|1|8*|strike|1|h_teach|Edward Teach, terror of the Atlantic coast for two short years.
-Leif Erikson|012|8*|roam|1|h_leif|Norse sailor who reached North America about the year 1000.
-The Undertow Queen|1|8||1|mermaid|She has never once raised her voice.
-Old Grandfather Claw|0|8||1|claw|Older than the coast he walks on.
-Watcher in the Pond|1|6|strike|1|pond|Two eyes. No ripples.
-Glass Oracle|2|5|envoy|1|sipho|Predicts everything. Warns nobody.
-Drowned Warriors|0|5|kin|3|seabed|Still holding formation.
-Painted Shoal|1|2|call|3|shoal|One fish is lunch. This is not one fish.
-Frog Scouts|012|4|roam|2|frogs|Land, water, your tent.
-Pond Horse|1|6|wake|2|whitehorse|Do not climb on. Everyone climbs on.
-Tide Priestess|2|4|rally|1|circe|Pours the sea back, one bowl at a time.
-Shark of the Narrows|1|7|wake|1|shark|It heard you splash.
-Ink Diplomat|1|5|envoy|1|octo|Signs with eight pens.
-Shell Healers|2|4|mend|1|turtles|Slow medicine is still medicine.
-Sea Serpent|1|5|strike|2|serpent|The captain logged it. Nobody believed him.
-Shellback Guard|0|5|ward|2|shell|Moves the border one step a year.
-Ninth Swell|2|3|swell|2|wave9|Count the first eight. Then hold on.
-Swan Wife|1|7||2|swan|Lovely, until she is not.
-Reef Breaker|0|6|purge|1|whale|Harbours are only suggestions.
-Kraken|1|6|legacy|1|kraken|What sinks stays useful.
-Boarding Party|2|8||2|galleon|Small boat. Big plans.
-Horses of the Surf|0|5||2|surf|You hear hooves, then foam.
-Breaking Wave|012|5|roam|1|great|Wherever you stood, it was coming.
-Old Man of the Weir|1|3|mend|1|weir|Croaks. Someone always answers.`,
-root:`
-Genghis Khan|0|11*||1|h_genghis|United the Mongol tribes and built an empire on horseback.
-Tipu Sultan|2|10*||1|h_tipu|The Tiger of Mysore, who met armies with war rockets.
-Boudica|0|8*|rally|1|h_boudica|Queen of the Iceni, who led Britain's revolt against Rome.
-Hannibal Barca|0|8*|purge|1|h_hannibal|Took war elephants over the Alps to reach Rome's door.
-The Old Ones|2|8||1|trolls|They remember when the hills were soft.
-The Antler King|0|8||1|stag|Crowned every spring, whether he likes it or not.
-Rukh, Marsh Tiger|0|7|purge|1|tiger|The reeds go quiet out of respect.
-Heron Who Waits|1|5|strike|1|heron|It has all day. You do not.
-Hill Trolls|0|4|kin|3|hill|They only came to look. Mostly.
-River Otters|1|4|kin|2|otter|They share everything except the fish.
-Macaque Thief|012|3|envoy|2|macaque|Flowers for you. Your keys for him.
-Wild Boar|0|6||2|boar|Has one idea. It is forward.
-Walking Tree|2|2|swell|3|vine|Yesterday it was further away.
-Red Foxes|2|2|call|3|fox|You saw one. There were three.
-Eagle Matron|2|5|rally|1|eagle|Counts her young by the sound of wings.
-Girl by the Pool|1|4|mend|1|pool|Sings, and things come back.
-Snake Charmer|1|6|strike|1|snake|The flute is for you. The rest is for them.
-Forest Troll|0|5|ward|2|troll|You have been standing on him.
-The Shaggy Piper|0|4|rally|1|pan|The forest keeps his time.
-Marsh Buffalo|1|7||2|buffalo|Pulls the plough. Or the gate.
-The Oldest Oak|2|8||1|oak|Took a century to stand up.
-Quiet Grove|0|3|legacy|2|birch|Bury a seed and see.
-Roe Deer|012|5|roam|2|deer|Startles beautifully.
-Old Lion|1|5|wake|1|lion|Not asleep.
-Jungle Ambush|2|6|purge|1|jungle|The leaves had stripes.
-Bear Family|0|6||1|bears|The small ones are the problem.`,
-choir:`
-Ivan the Terrible|2|11*||1|h_ivan|First Tsar of Russia, feared most by those nearest to him.
-Attila the Hun|0|10*||1|h_attila|Rome paid him in gold to stay away. He came anyway.
-Vlad the Impaler|0|9*|strike|1|h_vlad|Prince of Wallachia whose name later fed the vampire legends.
-Grigori Rasputin|2|7*|mend|1|h_rasputin|Siberian mystic at the last Tsar's court. Famously hard to kill.
-Angel of the Graves|2|8||1|angel|Green light in her hand. She came for one.
-The Stone Widow|0|7|strike|1|medusa|Look away. You will not.
-Bells of the Lost Abbey|2|6|mend|1|abbey|They ring. The wrong people get up.
-Ferry to the Isle|1|8||1|isle|One way. Exact change.
-Skull Choir|0|4|kin|3|skulls|Harmony comes easily to the dead.
-Bone Rattler|0|3|call|3|rattle|Shake one, wake all.
-Pale Procession|1|4|kin|2|wangel|Nobody asks what happened to her.
-Moon Wisp|012|3|roam|2|moon|Follow it once.
-The Sad Jester|0|5|envoy|1|jester|He read the news before the king did.
-Death's Fiddler|2|3|envoy|1|fiddler|Plays right behind your ear.
-Garden Keepers|0|4|mend|2|garden|They water everything that was ever loved.
-Bats of Bad Sleep|2|5||2|bats|They come when reason naps.
-Funeral Ship|1|5|legacy|2|pyre|Burns down to something useful.
-Crow Parliament|2|6||2|crows|The vote was unanimous. It was you.
-The Grim Knight|2|5|strike|1|grim|His company never leaves him.
-Winter Wolves|0|7||1|wolves|They fetch. Not sticks.
-Salt Witch|1|5|purge|1|witch|Draws a line. Nothing crosses it.
-The Fallen Host|1|6|wake|2|fallen|Orders were to hold the ford.
-Robed Enchantress|2|4|rally|1|robed|Every thread is a spell.
-Candle Ghost|0|6|ward|1|flea|Blow it out. It lights again.
-Growing Nightmare|2|3|swell|2|mare|It sits a little heavier each night.
-Plague Rider|0|6||1|plague|The street was full this morning.
-The Beaked Doctor|1|4|mend|1|beak|The cure is worse, but quicker.`,
+rome:`
+Scipio Africanus|0|11*||1|scipio3|The general who beat Hannibal at Zama.
+Mark Antony|1|10*||1|antony0|Caesar's right hand, then Cleopatra's ally.
+Gaius Marius|0|9*|strike|1|marius|Seven times consul, and maker of the professional legion.
+Marcus Agrippa|1|8*|rally|1|agrippa|The commander behind Augustus's victory at Actium.
+Belisarius|2|7*|mend|1|belis0|Retook Rome itself for the eastern empire.
+Cincinnatus|0|7||1|cincin5|Left his plough to lead Rome, then went home to it.
+Horatius at the Bridge|0|5|ward|1|horat0|One man, one bridge, one enemy army.
+Sworn Brothers|0|4|kin|3|horatii0|Three swords, one oath.
+Gladiators|0|6||2|gladi1|They have been fighting for their lives for years.
+Standard Bearers|0|3|rally|2|triumph6|Lose the eagle and you lose your honour.
+Charioteers|1|4|kin|3|chariot0|Turning is optional. Speed is not.
+The Senate|2|4|envoy|1|senate1|Speeches first. Knives later.
+Siege Legion|2|6|purge|1|siege0|If the wall is high, Rome builds a higher ramp.
+Sentry of Pompeii|0|5|ward|2|pomp0|Nobody told him he could leave.
+Varus's Lost Legion|0|5|legacy|1|teuto0|Three legions marched into the Teutoburg forest.
+War Galleys|2|7||2|actium0|Built to ram, crewed to board.
+The Colosseum|2|3|swell|2|vest5|The longer the games go on, the louder the crowd.
+Storming Party|0|3|call|3|carthage|Up the ladders at New Carthage.`,
+mongol:`
+Hulagu Khan|0|11*||1|hulagu4|Grandson of Genghis, who took Baghdad in 1258.
+Batu Khan|1|10*||1|batu1|Led the Mongol armies into Russia and Hungary.
+Timur|2|9*|purge|1|timur1|A later conqueror who claimed the Mongol legacy.
+Empress Chabi|2|7*|envoy|1|chabi1|Kublai's wife and one of his most trusted advisers.
+Subutai's Riders|1|8||1|jebe0|Subutai planned wars across thousands of miles.
+Jebe's Vanguard|1|6|strike|2|jebe1|Jebe means arrow. The name fits.
+Horse Archers|1|5|kin|3|jebe2|They shoot best while riding away.
+Foot Archers|0|5|kin|2|invas0|Their arrows reached the samurai before their swords did.
+Wall Breakers|2|6|purge|1|mong10|The city had very good walls.
+Counterweight Crew|2|6|strike|2|mong40|Engineers from Persia and China, working for the Khan.
+Steppe Hunter|012|5|roam|2|kubhunt1|Practice for war, and also dinner.
+Spare Horses|1|3|swell|2|horses2|Each rider brought several.
+White Horse Riders|1|6|wake|2|horses1|First to arrive where the battle turns.
+The Khan's Groom|0|4|mend|1|horses4|He knows every horse and most of the wounds.
+Captive Caliph|0|5|envoy|1|hulagu5|Brought before the Khan to answer questions.
+Assault on Alamut|0|6||2|hulagu6|The fortress was said to be impossible to take.
+Raiders of Suzdal|0|3|call|3|batu0|Smoke first. Then hooves.
+Steppe Camp|2|5|legacy|1|mong70|Packed up in an hour, somewhere new by night.
+Timur's Guard|0|6|ward|1|timur5|They stood beside him at Ankara.`,
+mughal:`
+Raja Man Singh|1|11*||1|mansingh1|Akbar's most trusted general, who governed Bengal.
+Aurangzeb|1|10*||1|aurang4|Commanded armies for decades before and after taking the throne.
+Mir Jumla|2|9*|strike|1|mirjumla0|Governor of Bengal who marched into Assam.
+Shaista Khan|0|8*|rally|1|shaista3|Governor of Bengal who took Chittagong in 1666.
+Nur Jahan|2|7*|envoy|1|nurj0|Empress, politician and a famously good shot.
+Asaf Khan|0|7||1|asaf0|Grand vizier, and the father of Mumtaz Mahal.
+Khan-i-Khanan|0|5|mend|1|rahim0|Abdul Rahim: general, poet and patron.
+Khan Alam|012|4|roam|1|mug60|Falconer and ambassador to Persia.
+Battle Elephants|1|7||1|mug42|Best viewed from far away.
+Hawai the Elephant|1|6|wake|1|akb42|Akbar rode him across a bridge of boats.
+Camel Drums|1|3|rally|2|camel1|You hear them long before you see them.
+Royal Hunters|012|5|roam|2|cheetah3|The hunt was army training in disguise.
+Mughal Horsemen|1|4|kin|3|mughcav0|A good horse is worth more than a good house.
+Matchlock Men|0|3|kin|3|mugharch0|Slow to load. Hard to argue with.
+Panipat Veterans|0|4|call|2|panipat0|They won in 1526 against far greater numbers.
+Mine at Chittor|2|6|purge|1|chittor0|The tunnel took weeks. The rest took a second.
+Guns of Daulatabad|2|5|strike|2|mug20|The hill fort held for months, not forever.
+Garden of Fidelity|2|4|legacy|2|mug52|Babur planted gardens wherever he conquered.
+River Fleet|2|7||2|boats0|In Bengal, the roads are made of water.
+Lady with a Hawk|1|3|swell|1|mug93|Patient. So is the hawk.`,
+france:`
+Louis-Nicolas Davout|0|11*||1|davout0|The Iron Marshal, famous for strict discipline.
+Joachim Murat|1|10*||1|murat6|Cavalry commander, and later King of Naples.
+Michel Ney|0|9*|strike|1|ney2|Napoleon called him the bravest of the brave.
+Joan of Arc|0|8*|rally|1|h_joan|A farmer's daughter who broke the siege of Orleans.
+General Dumas|012|7*|roam|1|dumas1|Born enslaved, he rose to command an army.
+Marshal Turenne|1|6||1|turenne1|Louis XIV's finest general.
+Marshal Massena|2|6||1|massena0|Held Genoa until the food ran out.
+Lafayette|0|5|envoy|1|lafay0|Fought in two revolutions on two continents.
+Empress Josephine|2|4|envoy|1|joseph0|Everyone told her everything.
+The Old Guard|0|5|ward|2|guard6|They grumbled, and they never ran.
+Guard Grenadiers|0|4|kin|3|guard3|The hats add a foot. The rest is real.
+Cuirassiers|1|4|kin|3|cuir1|Steel breastplate, very large horse.
+Charging Chasseur|1|6|wake|2|charg0|Already halfway there.
+Wounded Cuirassier|1|5|legacy|1|wounded0|Leaving the field, not the war.
+Hussars|1|4|call|2|hussar0|First in, loudest out.
+The Last Cartridges|0|5|strike|1|lastc0|They counted every shot.
+Horse Grenadiers|1|6||1|artil3|They sat under cannon fire at Eylau, waiting to charge.
+War Balloon|2|3|swell|2|ballo0|Used at Fleurus in 1794 to watch the enemy.
+Cantiniere|0|4|mend|1|cantin0|Brandy, bandages and no nonsense.
+Young Drummer|0|3|rally|1|drummer0|The line walks at his speed.
+Oath to the Eagles|2|4|rally|1|eagle1|Every regiment swore to die for its eagle.
+Fire of Moscow|2|6|purge|1|moscow4|The city burned for days.`,
 any:`
 Alexander the Great|0|10*||1|h_alex|Ruled from Greece to the Indus before he was thirty-three.
+Attila the Hun|1|9*||1|h_attila|Rome paid him in gold to stay away. He came anyway.
 Saladin|0|9*||1|h_saladin|Sultan who retook Jerusalem. Even his enemies praised him.
-Rani Lakshmibai|012|8*|roam|1|h_laksh|Queen of Jhansi, who rode into battle in 1858.
+Tipu Sultan|2|9*||1|h_tipu|The Tiger of Mysore, who met armies with war rockets.
+Horatio Nelson|2|9*||1|h_nelson|The admiral who won Trafalgar and did not live to see its evening.
+Ivan the Terrible|2|8*||1|h_ivan|First Tsar of Russia, feared most by those nearest to him.
+Vlad the Impaler|0|8*|strike|1|h_vlad|Prince of Wallachia whose name later fed the vampire legends.
+Boudica|1|8*|rally|1|h_boudica|Queen of the Iceni, who led Britain's revolt against Rome.
+Hannibal Barca|1|8*|purge|1|h_hannibal|Took war elephants over the Alps to reach Rome's door.
+Cleopatra|2|7*|envoy|1|h_cleo|Last ruler of Ptolemaic Egypt.
 Mehmed the Conqueror|2|7*|purge|1|h_mehmed|Took Constantinople at twenty-one with giant cannon.
-The Wolf Rider|012|6|roam|1|wolfr|Stole a horse, lost a horse, gained a wolf.
-Tobin in the Fog|1|7||1|boat|Rows home by memory.
-The Storm Rider|0|5|purge|1|valk|Arrives slightly before the thunder.
-Three Old Riders|0|8||1|three|Retired twice. Bored both times.
-Rice Farmer|0|3|kin|3|sower|Ask them who feeds the army.
-River Trader|1|4|envoy|1|trader|Buys from both sides, sells to both sides.
-Street Conjurer|012|4|roam|1|conj|Nobody watches the other hand.
-Village Cook|0|3|rally|2|cook|Morale is mostly eggs.
-Lighthouse Keeper|2|5|ward|1|light|Has not blinked since spring.
-Long Road Walker|0|5|swell|1|walker|Walks slowly, arrives anyway.
-Desert Riders|1|4|call|2|riders|First dust, then noise, then them.
+Rani Lakshmibai|012|7*|roam|1|h_laksh|Queen of Jhansi, who rode into battle in 1858.
+Elizabeth I|2|7*|envoy|1|h_elizabeth|Queen of England for 44 years. Her fleet faced the Armada.
+Leif Erikson|012|6*|roam|1|h_leif|Norse sailor who reached North America about the year 1000.
+Blackbeard|0|7*|strike|1|h_teach|Edward Teach, terror of the Atlantic coast for two short years.
+Grigori Rasputin|2|6*|mend|1|h_rasputin|Siberian mystic at the last Tsar's court. Famously hard to kill.
+Three Old Riders|1|7||1|three|Retired twice. Bored both times.
 Hired Blade|0|6||2|blade|Loyal until lunch.
-The Giant|2|7||1|giant|Half the army ran from his back.
-Old Stone Bridge|1|5|legacy|1|bridge|Someone always rebuilds it.
-War Elephants|0|8||1|ele|They remember you.
-Cavalry Charge|2|3|strike|2|charge|Too late to turn. For anyone.`};
+City Archer|2|5||2|archer|Reads the wind, then ruins your day.
+Old Comrades|0|6|legacy|1|cossack|They wrote the enemy a very rude letter.
+Desert Riders|1|4|call|2|riders|First dust, then noise, then them.
+Musketeer|0|3|kin|3|halberd|Stand close. Closer.
+Rice Farmer|0|3|kin|3|sower|Ask them who feeds the army.
+Village Cook|0|3|rally|2|cook|Morale is mostly eggs.
+Alchemist|2|4|mend|1|alch|Smells terrible. Works fine.
+Court Scribe|2|4|envoy|1|scribe|Writes your secrets in a lovely hand.
+Street Conjurer|012|4|roam|1|conj|Nobody watches the other hand.
+Lighthouse Keeper|2|5|ward|1|light|Has not blinked since spring.
+Long Road Walker|0|4|swell|1|walker|Walks slowly, arrives anyway.
+Cavalry Charge|1|3|strike|2|charge|Too late to turn. For anyone.
+Old Stone Bridge|2|5|legacy|1|bridge|Someone always rebuilds it.`};
 const SPECIAL=`
-River Fog|fog|3|fog|A storm on the Bank. Units there on both sides are halved.|fog
-Squall|squall|3|heavy-rain|A storm on the Boats. Units there on both sides are halved.|squall
-Deep Snow|hail|3|ice-spear|A storm on the Heights. Units there on both sides are halved.|snow
-Monsoon|monsoon|1|tornado|Storms on the Bank and the Boats together.|monsoon
+Morning Fog|fog|3|fog|A storm on the Infantry. Units there on both sides are halved.|fog
+Heavy Rain|squall|3|heavy-rain|A storm on the Cavalry. Units there on both sides are halved.|monsoon
+Deep Snow|hail|3|ice-spear|A storm on the Artillery. Units there on both sides are halved.|snow
+The Great Storm|monsoon|1|tornado|Storms on the Infantry and the Cavalry together.|squall
 Clear Skies|clear|3|sunrise|Ends every storm.|sunset
-War Drums|drum|3|drum|+3 to every unit in one of your rows this round.|march
+War Drums|drum|3|drum|+3 to every unit in one of your rows this round.|drum
 Wildfire|wildfire|2|wildfires|Destroys the strongest unit on the board. Ties all burn, yours too.|burning
-Mirage|double|3|back-forth|Take one of your units on the board back into your hand.|mirage
-Lightning|bolt|2|heavy-lightning|Deals 6 damage to one enemy unit.|hunt
-Healing Tea|kit|1|camp-cooking-pot|Return a fallen unit of yours to the board.|tea
-Turn the Tide|turn|2|wave-crest|Move the tide to another row for this round.|ninth`;
+Tactical Retreat|double|3|back-forth|Take one of your units on the board back into your hand.|retreat0
+Lightning Strike|bolt|2|heavy-lightning|Deals 6 damage to one enemy unit.|hunt
+Field Medicine|kit|1|camp-cooking-pot|Return a fallen unit of yours to the board.|tea
+Turn the Tide|turn|2|wave-crest|Move the tide of battle to another row for this round.|ninth`;
 const LEADERS={
- lantern:[['The Red Sentinel','sentry','drum','Sound War Drums in a row of yours.','row'],['Harbourmaster Quill','plume','draw2','Draw 2 cards.'],['The Lamplighter','lamp','light','End every storm. Your units in the tide row get +2.']],
- tide:[['The Sea Court','triumph','turn','Move the tide to another row for this round.','tide'],['The Weed Baron','seathing','surge','Deal 3 damage to every enemy in the tide row.'],['Siren Matriarch','siren','lure','The weakest enemy unit joins your side.']],
- root:[['Girl of the Dark Tarn','tarn','dig','Return your strongest fallen unit to your hand.'],['Horn of the Herd','stag2','herd','Your units on the Bank get +2.'],['The Seedkeeper','beguile','seed','A 3-power Sprout rises in each of your rows.']],
- choir:[['The Red Reaper','scythe','gloom','Storms cover all three rows.'],['Lady Emberveil','medea','pyre','Destroy the strongest enemy in a row you choose.','erow'],['Keeper of Names','pipe','names','See 3 cards in the enemy hand and draw 1.']]
+ rome:[['Julius Caesar','h_caesar','pyre','Destroy the strongest enemy in a row you choose.','erow'],['Trajan','trajan0','names','See 3 cards in the enemy hand and draw 1.'],['Nero','nero0','gloom','Storms cover all three rows.']],
+ mongol:[['Genghis Khan','h_genghis','surge','Deal 3 damage to every enemy in the favoured row.'],['Kublai Khan','kublai0','lure','The weakest enemy unit joins your side.'],['Ogedei Khan','ogedei0','turn','Move the tide of battle to another row for this round.','tide']],
+ mughal:[['Akbar','akbar0','seed','A 3-power Mansabdar joins each of your rows.'],['Babur','babur0','herd','Your Infantry get +2.'],['Shah Jahan','shahjahan','dig','Return your strongest fallen unit to your hand.']],
+ france:[['Napoleon Bonaparte','h_napoleon','drum','Sound War Drums in a row of yours.','row'],['Cardinal Richelieu','richel6','draw2','Draw 2 cards.'],['Louis XIV','louis1','light','End every storm. Your units in the favoured row get +2.']]
 };
-const TOKENS={sapling:['Sapling',4,'root','oldtree'],sprout:['Sprout',3,'root','pines'],shade:['Shade',6,'choir','nokk'],relic:['Relic',5,'any','ruin']};
-const ROWN=['Bank','Boats','Heights'];
+const TOKENS={sapling:['Royal Elephant',4,'mughal','ele'],sprout:['Mansabdar',3,'mughal','mughcav0'],shade:['Fresh Cohort',6,'rome','triumph6'],relic:['Veterans',5,'any','march']};
+const ROWN=['Infantry','Cavalry','Artillery'];
 const CARDS={},POOL=[];
 const slug=s=>s.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
 for(const f in RAW)for(const l of RAW[f].trim().split('\n')){const[n,r,p,a,c,i,t]=l.split('|');const id=slug(n);
@@ -179,8 +164,8 @@ for(const l of SPECIAL.trim().split('\n')){const[n,k,c,i,t,k2]=l.split('|');cons
 for(const k in TOKENS){const[n,p,f,i]=TOKENS[k];CARDS[k]={id:k,n,f,p,i:FACTIONS[f].icon,k2:i,r:[0,1,2],a:'',unit:true,token:true,c:0,t:'Fades when the round ends.'}}
 function deckProblem(d){if(!d||!FACTIONS[d.f]||d.f=='any'||!LEADERS[d.f][d.l]||!Array.isArray(d.c)||d.c.length>60)return'Not a valid deck';
  const n={};let u=0,s=0;for(const id of d.c){const c=Object.hasOwn(CARDS,id)&&CARDS[id];if(!c||c.token||(c.f!='any'&&c.f!=d.f))return'Card does not belong in this deck';n[id]=(n[id]||0)+1;if(n[id]>c.c)return'Too many copies of '+c.n;c.unit?u++:s++}
- if(u<22)return`Add ${22-u} more unit${u==21?'':'s'} (22 needed)`;if(s>10)return`Remove ${s-10} special${s==11?'':'s'} (10 allowed)`;return''}
+ const lg=d.c.filter(i=>CARDS[i].champ&&CARDS[i].f=='any').length;if(lg>3)return`Remove ${lg-3} Legend${lg==4?'':'s'} (3 allowed)`;if(u<22)return`Add ${22-u} more unit${u==21?'':'s'} (22 needed)`;if(s>10)return`Remove ${s-10} special${s==11?'':'s'} (10 allowed)`;return''}
 function autoDeck(f){const w=c=>c.p+(c.champ?3:0)+({envoy:6,mend:5,kin:4,call:4,strike:3,purge:3,rally:2,swell:2,legacy:3,wake:2,ward:1,roam:1}[c.a]||0)+(c.f==f?1.5:0);
- const u=POOL.map(i=>CARDS[i]).filter(c=>c.unit&&(c.f==f||c.f=='any')).sort((a,b)=>w(b)-w(a));const c=[];for(const x of u){if(c.length>=24)break;for(let i=0;i<x.c;i++)c.push(x.id)}
- return{f,l:0,c:[...c,'war-drums','lightning','clear-skies','mirage','wildfire','river-fog']}}
+ const u=POOL.map(i=>CARDS[i]).filter(c=>c.unit&&(c.f==f||c.f=='any')).sort((a,b)=>w(b)-w(a));const c=[];let lg=0;for(const x of u){if(c.length>=24)break;if(x.champ&&x.f=='any'&&++lg>3)continue;for(let i=0;i<x.c;i++)c.push(x.id)}
+ return{f,l:0,c:[...c,'war-drums','lightning-strike','clear-skies','tactical-retreat','wildfire','morning-fog']}}
 if(typeof module!='undefined')module.exports={FACTIONS,ABIL,LEADERS,TOKENS,ROWN,CARDS,POOL,deckProblem,autoDeck,SPECIAL};
