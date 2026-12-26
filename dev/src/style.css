@@ -124,3 +124,5 @@ input{background:#0c090be6;border:0;box-shadow:inset 0 0 0 1.5px #f6e8c966;borde
 .card.full .tx{margin-top:1.2cqw;flex:1;display:flex;flex-direction:column;justify-content:center;display:block;width:100%}
 .grd .card.full .pic{height:55%;--f:.61}.grd .card.full .bt{height:44.5%;padding:2.4cqw 5cqw 7.5cqw}.grd .card.full.plain .tx i,#ov .grd .card.full.plain .tx i{display:block;margin-top:.8cqw}
 .card.full .bt{justify-content:flex-start}.card.full .nm{height:14cqw;display:grid;place-items:center;flex:none}.card.full .tx{flex:none;margin-top:0}
+
+@media(max-width:760px){.dh,.dh .fs,#pool .fs{min-width:0}.fs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.fs .b{flex:none}.dh{display:flex;flex-wrap:nowrap;gap:6px}.dh .fs{flex:1}}

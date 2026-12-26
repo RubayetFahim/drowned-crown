@@ -10,9 +10,9 @@ function newGame(seed,decks,names){const S={rng:seed|0,uid:0,p:[],storm:[0,0,0],
  S.tide=[0,1,2];shuffle(S,S.tide);S.turn=pick(S,2);return S}
 const tideRow=S=>S.tide[S.round-1];
 const body=x=>D(x).p+x.b-x.d;
-function power(S,pi,r,x){const d=D(x);if(d.champ)return d.p;const p=S.p[pi],row=p.rows[r];let v=body(x);if(S.storm[r]&&d.a!='ward')v=Math.ceil(v/2);
+function power(S,pi,r,x){const d=D(x);if(d.champ)return d.p;const p=S.p[pi],row=p.rows[r];let v=body(x);if(S.storm[r]&&d.a!='ward'&&p.f!='russia')v=Math.ceil(v/2);
  if(d.a=='kin')v+=3*(row.filter(y=>y.c==x.c).length-1);
- v+=row.filter(y=>y!==x&&D(y).a=='rally').length;if(p.drum[r])v+=3;if(tideRow(S)==r)v+=p.f=='mongol'?2:1;return v}
+ v+=row.filter(y=>y!==x&&D(y).a=='rally').length;if(p.drum[r])v+=3;if(p.f=='ottoman'&&r==2)v+=2;if(tideRow(S)==r)v+=p.f=='mongol'?2:1;return v}
 const rowSum=(S,pi,r)=>S.p[pi].rows[r].reduce((s,x)=>s+power(S,pi,r,x),0);
 const total=(S,pi)=>[0,1,2].reduce((s,r)=>s+rowSum(S,pi,r),0);
 const mendable=(S,pi)=>S.p[pi].grave.filter(x=>D(x).unit&&!D(x).champ&&!D(x).token);
@@ -26,6 +26,7 @@ function hurt(S,u,n,how){const f=find(S,u);if(!f||D(f.x).champ)return;S.ev.push(
 function strongest(S,pi,rows){let m=-1,o=[];for(const r of rows)for(const x of S.p[pi].rows[r]){if(D(x).champ)continue;const v=power(S,pi,r,x);if(v>m){m=v;o=[x]}else if(v==m)o.push(x)}return{m,o}}
 function deploy(S,pi,x,r,tu,chain){const d=D(x),p=S.p[pi],e=1-pi,side=d.a=='envoy'?e:pi;
  if(p.first&&p.f=='france'&&!d.champ&&d.a!='envoy'){x.b+=2}if(d.a!='envoy')p.first=false;
+ if(p.f=='japan'&&!d.champ&&d.a!='envoy'&&p.hand.length<=3)x.b+=2;
  if(d.a=='wake'&&tideRow(S)==r)x.b+=4;
  S.p[side].rows[r].push(x);S.ev.push({e:'deploy',u:x.u,c:x.c,by:pi});
  if(d.a=='envoy')draw(S,pi,2);
@@ -46,6 +47,7 @@ function legal(S,pi){if(S.phase!='play'||S.turn!=pi)return[];const p=S.p[pi],e=S
   else o.push(b)}
  if(!p.lu){const L=LEADERS[p.f][p.l],b={t:'lead'};
   if(L[4]=='row'){for(let r=0;r<3;r++)if(!p.drum[r])o.push({...b,r})}
+  else if(L[4]=='row2'){for(let r=0;r<3;r++)if(p.rows[r].some(x=>!D(x).champ))o.push({...b,r})}
   else if(L[4]=='tide'){for(let r=0;r<3;r++)if(r!=tideRow(S))o.push({...b,r})}
   else if(L[4]=='erow'){for(let r=0;r<3;r++)if(e.rows[r].some(x=>!D(x).champ))o.push({...b,r})}
   else if(L[2]=='dig'){if(m.length)o.push(b)}else if(L[2]=='lure'){if(units(e).length)o.push(b)}else o.push(b)}
@@ -68,8 +70,8 @@ function act(S,pi,a){S.ev=[];if(!a||pi!==0&&pi!==1)return false;const p=S.p[pi],
 function special(S,pi,k,a){const p=S.p[pi],e=1-pi,E=S.p[e],T=tideRow(S);
  if(k=='fog')S.storm[0]=1;if(k=='squall')S.storm[1]=1;if(k=='hail')S.storm[2]=1;if(k=='monsoon')S.storm[0]=S.storm[1]=1;if(k=='gloom')S.storm=[1,1,1];
  if(k=='clear'||k=='light')S.storm=[0,0,0];
- if(k=='light')for(const x of p.rows[T])x.b+=2;if(k=='herd')for(const x of p.rows[0])x.b+=2;
- if(k=='drum')p.drum[a.r]=1;if(k=='turn')S.tide[S.round-1]=a.r;
+ if(k=='light')for(const x of p.rows[T])x.b+=3;if(k=='herd')for(const x of p.rows[0])x.b+=3;if(k=='reform'){for(const x of p.rows[T])x.b+=2;draw(S,pi,1)}
+ if(k=='drum')p.drum[a.r]=1;if(k=='turn'){S.tide[S.round-1]=a.r;if(a.t=='lead')for(const x of p.rows[a.r])x.b++}
  if(k=='wildfire'){const A=strongest(S,0,[0,1,2]),B=strongest(S,1,[0,1,2]),m=Math.max(A.m,B.m);for(const s of[A,B])if(s.m==m)for(const x of s.o)kill(S,x.u,'fire')}
  if(k=='pyre'){const s=strongest(S,e,[a.r]);if(s.o[0])kill(S,s.o[0].u,'fire')}
  if(k=='double'){const f=find(S,a.tu);S.p[f.i].rows[f.r].splice(f.k,1);f.x.b=f.x.d=0;f.x.w=D(f.x).a=='ward'?1:0;p.hand.push(f.x)}
@@ -79,6 +81,12 @@ function special(S,pi,k,a){const p=S.p[pi],e=1-pi,E=S.p[e],T=tideRow(S);
  if(k=='lure'){let b,m=1e9,R;for(let r=0;r<3;r++)for(const x of E.rows[r])if(!D(x).champ&&power(S,e,r,x)<m){m=power(S,e,r,x);b=x;R=r}E.rows[R].splice(E.rows[R].indexOf(b),1);p.rows[R].push(b)}
  if(k=='dig'){const x=mendable(S,pi).sort((x,y)=>D(y).p-D(x).p||x.u-y.u)[0];p.grave.splice(p.grave.indexOf(x),1);p.hand.push(x)}
  if(k=='seed')for(let r=0;r<3;r++)p.rows[r].push(mk(S,'sprout'));
+ if(k=='rowup')for(const x of p.rows[a.r])x.b+=3;if(k=='cav')for(const x of p.rows[1])x.b+=3;if(k=='guns')for(const x of p.rows[2])x.b+=3;
+ if(k=='patience')for(const x of p.rows.flat())x.b++;
+ if(k=='bombard')for(let r=0;r<3;r++){const s=strongest(S,e,[r]);if(s.o[0])hurt(S,s.o[0].u,4,'strike')}
+ if(k=='volley')for(const x of[...E.rows[a.r]])hurt(S,x.u,2,'strike');
+ if(k=='cleardraw'){S.storm=[0,0,0];draw(S,pi,1)}
+ if(k=='muster')for(let i=0;i<3;i++)p.rows[0].push(mk(S,'redcoat'));
  if(k=='names'){const h=[...E.hand];shuffle(S,h);S.ev.push({e:'peek',pi,c:h.slice(0,3).map(x=>x.c)});draw(S,pi,1)}}
 function advance(S){let nx=1-S.turn;for(let g=0;g<3;g++){const q=S.p[nx];if(!q.pass&&!q.hand.length&&legal({...S,turn:nx},nx).length<2){q.pass=true;S.ev.push({e:'pass',pi:nx,auto:true})}
   if(S.p[0].pass&&S.p[1].pass)return endRound(S);if(!q.pass)break;nx=1-nx}
@@ -87,7 +95,7 @@ function endRound(S){const a=total(S,0),b=total(S,1),w=a==b?-1:a>b?0:1;S.hist.pu
  for(let i=0;i<2;i++){const p=S.p[i];p.relics=[];for(let r=0;r<3;r++){for(const x of p.rows[r]){if(D(x).a=='legacy')p.relics.push(r);clean(S,x,i)}p.rows[r]=[]}p.drum=[0,0,0];p.pass=false;p.first=true;p.shade=true}
  S.storm=[0,0,0];
  if(S.p[0].wins>1||S.p[1].wins>1){S.phase='over';S.winner=S.p[0].wins==S.p[1].wins?-1:S.p[0].wins>1?0:1;return}
- S.round++;for(let i=0;i<2;i++){const p=S.p[i];draw(S,i,1);for(const r of p.relics)p.rows[r].push(mk(S,'relic'));if(p.f=='mughal')p.rows[tideRow(S)].push(mk(S,'sapling'))}
+ S.round++;for(let i=0;i<2;i++){const p=S.p[i];draw(S,i,p.f=='britain'&&w==1-i?2:1);for(const r of p.relics)p.rows[r].push(mk(S,'vet_'+p.f));if(p.f=='mughal')p.rows[tideRow(S)].push(mk(S,'sapling'))}
  S.turn=w>=0?w:1-S.turn;S.ev.push({e:'round',n:S.round});
  for(let g=0;g<2;g++){const q=S.p[S.turn];if(!q.hand.length&&legal(S,S.turn).length<2){q.pass=true;if(S.p[1-S.turn].pass)return endRound(S);S.turn=1-S.turn}else break}}
 // Practice opponent: tries every legal move on a copy of the game

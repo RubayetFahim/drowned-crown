@@ -14,7 +14,7 @@ class Relay{constructor(addr,topic,onmsg,onstate){const[url,user,pass]=addr.spli
    o=i+n}this.buf=new Uint8Array(0)}
  send(s){if(this.up)this.pkt(0x30,[...this.str(this.topic),...new TextEncoder().encode(s)])}
  close(){this.dead=true;clearInterval(this.pi);try{this.ws.close()}catch(e){}}}
-class Room{constructor(code,me,on){this.me=me;this.seen=new Set();this.on=on;this.relays=RELAYS.map(u=>new Relay(u,'drowned-crown/v2/'+code,m=>this.got(m),()=>on.state&&on.state(this.up)))}
+class Room{constructor(code,me,on){this.me=me;this.seen=new Set();this.on=on;this.relays=RELAYS.map(u=>new Relay(u,'drowned-crown/v3/'+code,m=>this.got(m),()=>on.state&&on.state(this.up)))}
  get up(){return this.relays.some(r=>r.up)}
  got(m){if(!m||typeof m!='object'||m.from==this.me||typeof m.id!='string'||this.seen.has(m.id))return;this.seen.add(m.id);if(this.seen.size>800)this.seen=new Set([...this.seen].slice(-300));this.on.msg(m)}
  send(k,d){const s=JSON.stringify({...d,k,from:this.me,id:Math.random().toString(36).slice(2,12)});this.relays.forEach(r=>r.send(s))}
