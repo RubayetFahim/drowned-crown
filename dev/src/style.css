@@ -230,3 +230,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 @media(max-width:900px),(max-height:520px){.act{flex-wrap:wrap}#tip{flex:1 0 100%;padding:4px 10px;font-size:13.5px}#why{position:fixed!important;z-index:31;left:50%;translate:-50%;top:min(330px,46vh);width:min(290px,80vw)}.act .r3 .b{width:38px}.logl li{grid-template-columns:1fr auto}.logl small{display:none}}
 .next .card .tx i{display:none!important}
 @media(max-width:760px){.next>.card{width:160px}.fr .how{grid-template-columns:repeat(3,1fr);gap:8px}.fr .sc{font-size:24px}.fin{gap:14px}}
+
+.dq{position:absolute;z-index:6;inset:0;display:grid;place-items:center;pointer-events:none;border-radius:6%;background:#2b0f4acc;mix-blend-mode:normal;opacity:.92;clip-path:polygon(0 34%,100% 22%,100% 62%,0 74%)}.dq .i{font-size:44cqw;color:#e2c4ff;filter:drop-shadow(0 1px 2px #000)}
+.row.grd1 .card.champ:not(:has(.dq)){box-shadow:0 0 0 2px #ffe08a,0 0 14px #ffe08a88}.dr.sh0{right:auto;left:50%;translate:-50% -50%;color:#e9d3a8;opacity:.85;pointer-events:none}
+.tagt{position:fixed;z-index:60;translate:-50% -50%;font:700 calc(21px*var(--tz))/1.1 var(--dsp);background:#120a0eee;border-radius:6px;padding:6px 12px;box-shadow:0 0 0 1.5px currentColor;pointer-events:none;white-space:nowrap;animation:tagt 1.7s both}@keyframes tagt{0%{opacity:0;scale:.6}12%{opacity:1;scale:1.08}20%{scale:1}80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
+.his{font-style:italic;color:#bfae8a}#why p{margin:0}.abl em{display:block;font-style:normal;color:#ffb68a;margin-top:3px}.abl .his{display:block;margin-top:3px;font-size:.93em}.gt{margin-bottom:6px;flex-wrap:wrap}
+.arm{border-left:4px solid var(--fc);padding:2px 0 8px 16px;margin:14px 0}.arm h3{display:flex;gap:10px;align-items:center;margin:0}.arm>p{margin:4px 0 10px}
+.stp{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.stp li{background:#ffffff0a;border-radius:8px;padding:12px;display:grid;gap:6px;align-content:start}.stp .i{font-size:34px;color:var(--gold)}.stp span>b:first-child{display:block;color:var(--paper);font-size:1.08em}
+@media(max-width:900px),(max-height:520px){#why{pointer-events:none}}
+#mob .card.full.champ .tx i,#mob .card.full:not(.plain) .tx i{display:none}
+.grd .card.full .bt:has(.lg){padding-bottom:2cqw}.grd .card.full .lg{font-size:max(11.5px,6.1cqw);line-height:1.12}.grd .card.full .bt:has(.lg) .nm{height:12cqw}
