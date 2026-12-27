@@ -73,7 +73,7 @@ Batu Khan|1|10*||1|batu1|Led the Mongol armies into Russia and Hungary.
 Empress Chabi|2|7*|envoy|1|chabi1|Kublai's wife and one of his most trusted advisers.
 Subutai's Riders|1|9||1|jebe0|Subutai planned wars across thousands of miles.
 Jebe's Vanguard|1|6|strike|2|jebe1|Jebe means arrow. The name fits.
-Horse Archers|1|5|feign|3|jebe2|They shoot best while riding away.
+Horse Archers|1|6|feign|3|jebe2|They shoot best while riding away.
 Foot Archers|0|6|kin|2|invas0|Their arrows reached the samurai before their swords did.
 Wall Breakers|2|6|purge|1|mong10|The city had very good walls.
 Counterweight Crew|2|6|strike|2|mong40|Engineers from Persia and China, working for the Khan.
@@ -290,15 +290,20 @@ for(const f in RAW)for(const l of RAW[f].trim().split('\n')){const[n,r,p,a,c,i,t
  CARDS[id]={id,n,f,r:[...r].map(Number),p:parseInt(p),champ:p.includes('*'),a,c:+c,i:FACTIONS[f].icon,k2:i,t,unit:true};POOL.push(id)}
 for(const l of SPECIAL.trim().split('\n')){const[n,k,c,i,t,k2]=l.split('|');const id=slug(n);CARDS[id]={id,n,f:'any',k,c:+c,i,t,k2,unit:false};POOL.push(id)}
 for(const k in TOKENS){const[n,p,f,i]=TOKENS[k];CARDS[k]={id:k,n,f,p,i:FACTIONS[f].icon,k2:i,r:[0,1,2],a:'',unit:true,token:true,c:0,t:'Fades when the round ends.'}}
+// deck size: at least MINC cards in all, of which at most MAXS are specials
+const MINC=32,MAXS=10;
 function deckProblem(d){if(!d||!FACTIONS[d.f]||d.f=='any'||!LEADERS[d.f][d.l]||!Array.isArray(d.c)||d.c.length>60)return'Not a valid deck';
  const n={};let u=0,s=0;for(const id of d.c){const c=Object.hasOwn(CARDS,id)&&CARDS[id];if(!c||c.token||(c.f!='any'&&c.f!=d.f))return'That card belongs to another civilization';n[id]=(n[id]||0)+1;if(n[id]>c.c)return'Too many copies of '+c.n;c.unit?u++:s++}
- if(u<22)return`Add ${22-u} more unit${u==21?'':'s'} (22 needed)`;if(s>10)return`Remove ${s-10} special${s==11?'':'s'} (10 allowed)`;return''}
+ if(s>MAXS)return`Remove ${s-MAXS} special${s==MAXS+1?'':'s'} (${MAXS} allowed)`;const m=MINC-u-s;if(m>0)return`Add ${m} more card${m==1?'':'s'} (${MINC} needed)`;return''}
+// a deck that is too small gets the best cards it does not hold yet: specials while there is room, then units
+function topUp(d){const R=autoDeck(d.f).c,left=(k)=>{const n={};for(const i of d.c)n[i]=(n[i]||0)+1;return[...R,...POOL.filter(i=>CARDS[i].f==d.f)].find(i=>CARDS[i].unit==k&&(n[i]||0)<Math.min(CARDS[i].c,k?9:R.filter(x=>x==i).length))};
+ while(d.c.length<MINC){const s=d.c.filter(i=>!CARDS[i].unit).length,i=s<MAXS&&left(false)||left(true);if(!i)break;d.c.push(i)}return d}
 // a different army every time: the same generals, but a random mix of troops and orders
-function varDeck(f,R=Math.random){const sh=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},U=POOL.map(i=>CARDS[i]).filter(c=>c.unit&&c.f==f),c=[];for(const x of U)if(x.champ)c.push(x.id);for(const x of sh(U.filter(x=>!x.champ))){if(c.length>=24)break;for(let i=0;i<x.c&&c.length<25;i++)c.push(x.id)}
- const sp=sh(POOL.filter(i=>!CARDS[i].unit).flatMap(i=>Array(CARDS[i].c).fill(i)));return{f,l:R()*3|0,c:[...c,...sp.slice(0,6)]}}
+function varDeck(f,R=Math.random){const sh=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},U=POOL.map(i=>CARDS[i]).filter(c=>c.unit&&c.f==f),c=[];for(const x of U)if(x.champ)c.push(x.id);for(const x of sh(U.filter(x=>!x.champ))){if(c.length>=MINC-MAXS)break;for(let i=0;i<x.c&&c.length<MINC-MAXS;i++)c.push(x.id)}
+ const st=['fog','squall','hail','monsoon'];let w=0;const sp=sh(POOL.filter(i=>!CARDS[i].unit).flatMap(i=>Array(CARDS[i].c).fill(i))).filter(i=>!st.includes(CARDS[i].k)||w++<2);return{f,l:R()*3|0,c:[...c,...sp.slice(0,MAXS)]}}
 const FIELDS={plain:['Open plain','Cavalry units get +1.','horse-head'],walls:['Fortress walls','Artillery units get +1.','cannon'],camp:['Camp at dawn','Infantry units get +1.','spears'],mud:['Deep mud','Cavalry units get -1.','heavy-rain'],winter:['Winter march','Every round starts with snow on the Artillery.','ice-spear'],mist:['Morning mist','Every round starts with fog on the Infantry.','fog'],supply:['Supply lines','Both sides draw 1 more card between rounds.','card-draw'],tides:['Restless tide','The tide moves to the next row after every 4 cards.','wave-crest']};
 const BOONS={inf:['Drill Masters','Your Infantry get +1.','spears'],cav:['Fine Horses','Your Cavalry get +1.','horse-head'],art:['Master Gunners','Your Artillery get +1.','cannon'],card:['Full Wagons','Start every match with 1 more card.','stack'],draw:['Fresh Recruits','Draw 1 more card between rounds.','card-draw'],lead:['Trusted Leader','Use your leader twice in a match.','crown'],proof:['Winter Coats','Storms never weaken your units.','ice-spear'],van:['Bold Vanguard','Your first unit each round gets +2.','wave-strike'],heal:['Field Surgeons','Your strongest fallen unit returns to your hand each new round.','healing'],swap:['Good Scouts','Swap up to 4 cards in your opening hand.','back-forth']};
 function autoDeck(f){const w=c=>c.p+(c.champ?3:0)+({envoy:6,mend:5,kin:4,call:4,strike:3,purge:3,rally:2,swell:2,legacy:3,wake:2,ward:1,roam:1,guard:2,doubt:3,testudo:2,decimate:1,feign:3,terror:2,charge:4,mansab:3,levee:4,column:2.5,breach:3,proud:2,stakes:3,press:5,scorch:5,winter:1.5,ninja:5,bushido:1.5}[c.a]||0)+(c.f==f?1.5:0);
- const u=POOL.map(i=>CARDS[i]).filter(c=>c.unit&&(c.f==f||c.f=='any')).sort((a,b)=>w(b)-w(a));const c=[];for(const x of u){if(c.length>=24)break;for(let i=0;i<x.c;i++)c.push(x.id)}
- return{f,l:0,c:[...c,'sharpened-blades','lightning-strike','clear-skies','seeds-of-doubt','pay-the-army','wildfire']}}
-if(typeof module!='undefined')module.exports={SIG,varDeck,FIELDS,BOONS,FACTIONS,ABIL,LEADERS,TOKENS,ROWN,CARDS,POOL,deckProblem,autoDeck,SPECIAL};
+ const u=POOL.map(i=>CARDS[i]).filter(c=>c.unit&&(c.f==f||c.f=='any')).sort((a,b)=>w(b)-w(a));const c=[];for(const x of u){if(c.length>=MINC-MAXS)break;for(let i=0;i<x.c&&c.length<MINC-MAXS;i++)c.push(x.id)}
+ return{f,l:0,c:[...c,'sharpened-blades','sharpened-blades','lightning-strike','lightning-strike','field-medicine','seeds-of-doubt','turncoats','pay-the-army','clear-skies','wildfire']}}
+if(typeof module!='undefined')module.exports={MINC,MAXS,topUp,SIG,varDeck,FIELDS,BOONS,FACTIONS,ABIL,LEADERS,TOKENS,ROWN,CARDS,POOL,deckProblem,autoDeck,SPECIAL};
