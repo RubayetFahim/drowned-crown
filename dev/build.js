@@ -14,7 +14,7 @@ ${r('src/style.css')}</style></head><body>
 <div id="mob" class="mob"></div><canvas id="fx"></canvas><div id="ban"></div><div id="net" role="status"></div><div id="ov"></div><svg id="spot"></svg><div id="coach" role="region" aria-label="Tutorial" aria-live="polite"></div><aside id="chat" aria-label="Chat"><header><h3 id="chh">Chat</h3><button id="chx" class="b g">Close</button></header><ul id="chl" aria-live="polite"></ul><div class="qk" id="chq"></div><form id="chf"><input id="chi" maxlength="200" placeholder="Type a message" aria-label="Message" autocomplete="off"><button class="b f" id="chs">Send</button></form></aside>
 <script>${data}
 const ICONS=${JSON.stringify(I)};
-${['load','cards','paint','engine','net','art','fx','audio','ui','play','tut','chat'].map(f=>r(`src/${f}.js`)).join('\n')}
+${['load','cards','paint','engine','net','art','fx','audio','ui','move','play','tut','chat'].map(f=>r(`src/${f}.js`)).join('\n')}
 </script></body></html>`;
 const M=`const MUSL=${r('audio/out/music/len.json')},MUSV=1;`,snds=Object.fromEntries(fs.readdirSync('audio/out/sfx').map(f=>[f.slice(0,-4),fs.readFileSync('audio/out/sfx/'+f)]));
 fs.mkdirSync('dist',{recursive:true});fs.rmSync('dist/packs',{recursive:true,force:true});fs.mkdirSync('dist/packs');
